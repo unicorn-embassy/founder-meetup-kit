@@ -23,14 +23,14 @@ PUBLIC = {
     "examples": "tracks.csv practice-runs.md",
     "examples/lakeport": "README.md event.json invitation.md",
     ".claude-plugin": "plugin.json marketplace.json",
-    ".github/ISSUE_TEMPLATE": "bug.md field-note.md",
+    ".github/ISSUE_TEMPLATE": "bug.md field-note.md config.yml",
 }
 SKILL_FILES = {
     "": "SKILL.md",
     "data": "tasks.json city-chats.csv",
     "scripts": "desk.py display.py meetup.py move.py plan.py review.py show.py",
     "checklists": "after-event.md before-publishing.md event-checklist.csv event-day.md",
-    "references": "commands.md conference.md event-formats.md event-sizes.md free-tools.md working-with-facts.md",
+    "references": "commands.md conference.md event-formats.md event-help.md event-sizes.md free-tools.md working-with-facts.md",
     "stages": """01-brief-and-format.md 02-venue-and-date.md 03-speakers-and-partners.md 04-fact-sheet.md
         05-title.md 06-poster.md 07-event-copy.md 08-registration.md 09-approvals.md 10-website.md
         11-event-listings.md 12-distribution.md 13-pitch-lineup.md 14-reminders.md 15-event-day.md
@@ -78,9 +78,20 @@ PRIVATE = re.compile(
 REVIEWED_PAIRS = set("""Add Today|Claude Code|Filter Action|Founder Meetup|Founders Friday|Google Docs|Google Drive|Google Forms|Google Search|Google Sheets|Google Slides|Mill Hall|Thank Bench|The Loft|The Today|For Claude|Using Claude|Unicorn Embassy|Use Python|Use Tab""".split("|"))
 
 
+AUTHOR_PAGES = {
+    ROOT / "README.md", ROOT / "CREDITS.md", ROOT / "CHANGELOG.md",
+    SKILL / "SKILL.md", SKILL / "references/event-help.md", SKILL / "references/event-formats.md",
+}
+
+
 def scan_text(body, path):
+    if path == ROOT / "README.md":
+        # Only the author's public Markdown email link is intended for release.
+        body = body.replace("<yan" + "@nerovny.com>", "<email>")
     if Path(path).suffix in (".md",".html",".json") or Path(path).name == "LICENSE":
         pairs = set(re.findall(r"\b[A-Z][a-z]{2,} [A-Z][a-z]{2,}\b",body))
+        if path in AUTHOR_PAGES:
+            pairs -= {"Yan Nerovny", "Ask Yan", "Contact Yan", "How Yan", "Send Yan", "Tell Yan"}
         if pairs - REVIEWED_PAIRS:
             raise ValueError(f"Review possible personal name in {path}")
     if PRIVATE.search(body):

@@ -55,6 +55,11 @@ class Release(unittest.TestCase):
                         self.assertEqual(files.read(root+rel),(release.ROOT/rel).read_bytes())
 
     def test_reject_private_values(self):
+        public = "<yan" + "@nerovny.com>"
+        with self.assertRaises(ValueError):
+            release.scan_text(public, release.SKILL/"SKILL.md")
+        with self.assertRaises(ValueError):
+            release.scan_text(public + " <guest" + "@example.org>", release.ROOT/"README.md")
         with self.assertRaises(ValueError):
             release.scan_text("By " + "Example" + " Person", "page.md")
         for i,fragment in enumerate([

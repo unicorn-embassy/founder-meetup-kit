@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Get help with your event (Yan replies himself)
+    url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=organize&utm_source=github-kit&utm_medium=issues-help#event-help"
+    about: Tell Yan what you need him to handle or select feedback on your plan.
+  - name: Propose a partnership or a venue
+    url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=partner&utm_source=github-kit&utm_medium=issues-partner#event-help"
+    about: Describe a partnership or select "Offer a venue" for questions about your space.
+  - name: Host a Unicorn Embassy meetup in your city
+    url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=city-lead&utm_source=github-kit&utm_medium=issues-host#event-help"
+    about: Tell Yan about your city and the meetup you could lead.

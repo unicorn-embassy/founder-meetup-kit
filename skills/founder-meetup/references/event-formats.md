@@ -13,7 +13,7 @@ Who owns the event? Pass one --route to new or adopt. Use --access private for a
 
 Use --remote with any other route for the same local handoff. Rehearse a lost connection. The local lead must find the latest slide version, replace a late speaker and stop entry at capacity without calling for instructions. Define what requires a pause and who authorizes restart.
 
-[Run a local Unicorn Embassy meetup](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=city-lead&utm_source=github-kit#event-help).
+[Run a local Unicorn Embassy meetup](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=city-lead&utm_source=github-kit&utm_medium=event-formats#event-help).
 
 Proceed only if the minimum still gives a guest the promised result. Drop optional recording or pitches first. For a last-minute event use confirmed relationships and one tested entry path.
 
@@ -68,3 +68,5 @@ Build the program around the audience's problems. Keep sales conversations separ
 **Add to your checklist:** local partners, relevant communities, questions for guests and a plan for personal follow-up.
 
 **What to measure:** relevant conversations, agreed next steps and what you learned about the market.
+
+Want help with this event? [Tell Yan which founders you'd like to meet](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=new-market&utm_source=github-kit&utm_medium=event-formats#event-help).

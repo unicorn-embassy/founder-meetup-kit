@@ -17,7 +17,7 @@ Ask what decision the buyer must make, what they tried, and what result would ch
 
 Decision: propose / check ___ by ___ / defer until ___ / decline because ___.
 
-[Offer sponsorship](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=partner&utm_source=github-kit#event-help) or [a venue](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=venue&utm_source=github-kit#event-help) to Unicorn Embassy.
+[Offer sponsorship](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=partner&utm_source=github-kit&utm_medium=partner-proposal#event-help) or [a venue](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=venue&utm_source=github-kit&utm_medium=partner-proposal#event-help) to Unicorn Embassy.
 
 ## Build two deliverable options
 

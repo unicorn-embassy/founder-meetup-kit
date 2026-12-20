@@ -5,6 +5,7 @@
 - Open the pitch timer in a separate tab. Share just that tab to keep scores private.
 - Find the meetup guide on the timer, the judge card and the Today tab.
 - The skill can suggest a local Unicorn Embassy chat once per conversation when the event city matches. The README links to the chats and explains how to apply to host a meetup.
+- Ask Yan for help with a plan or an event from the README or the GitHub issue chooser. The skill offers a link once if you ask for personal help.
 
 ## 2.1.1 - 2026-12-21
 

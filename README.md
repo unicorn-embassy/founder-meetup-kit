@@ -2,7 +2,7 @@
 
 A free kit for organizing a founder meetup, a pitch night or a small conference. Inside: an Excel planner, templates you can print or edit, and a skill for Claude Code and Codex. You don't need to code.
 
-Made by [Unicorn Embassy](https://unicornembassy.com) after 220+ startup events in 8 countries. We put our [first Bangkok meetup](https://unicornembassy.com/en/events/bangkok-2026-12-04) together in 17 days. 274 people signed up, and we spent $0 on ads.
+Made by [Unicorn Embassy](https://unicornembassy.com/?utm_source=github-kit&utm_medium=readme-intro) after 220+ startup events in 8 countries. We put our [first Bangkok meetup](https://unicornembassy.com/en/events/bangkok-2026-12-04?utm_source=github-kit&utm_medium=readme-bangkok) together in 17 days. 274 people signed up, and we spent $0 on ads.
 
 ![The Today tab of the planner: tasks, owners, due dates and how many seats are still free to offer.](docs/cover.png)
 
@@ -17,6 +17,14 @@ Made by [Unicorn Embassy](https://unicornembassy.com) after 220+ startup events 
 You'll see what to do first, by when, and how many places you can still offer. Change the names in the Owner column to the people on your team.
 
 Using Claude Code or Codex? [Install the skill instead](#for-claude-code-and-codex).
+
+## Work with Yan
+
+[Yan Nerovny](https://nerovny.com/?utm_source=github-kit&utm_medium=readme-founder) founded Unicorn Embassy, a community for startup founders. He welcomes questions and replies himself.
+
+Want a second opinion? [Send Yan your plan](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=plan-review&utm_source=github-kit&utm_medium=readme-start#event-help) and tell him which decision is holding you up. Need someone to [help run the event](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=organize&utm_source=github-kit&utm_medium=readme-start#event-help)? Tell him the city, date and what you'd like him to take on.
+
+[How Yan launched the Bangkok meetup in 17 days](https://nerovny.com/writing/meetup-launch-new-city-ai-agents-case-study?utm_source=github-kit&utm_medium=readme-case) · [Partnerships, local hosts and direct contact](#contact-yan)
 
 ## Or take one file
 
@@ -77,12 +85,21 @@ The process comes from our own meetups and from [public guides and standards](CR
 
 Did something go wrong at your event that the kit didn't catch? [Describe it](https://github.com/unicorn-embassy/founder-meetup-kit/issues/new/choose) with made-up names. Developers can add it as a test. [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)
 
-## Need a hand?
+## Contact Yan
 
-The [full guide](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?utm_source=github-kit) explains the decisions behind these files. If you want someone to check your plan, co-host an event, or offer a venue, [write to Yan](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?utm_source=github-kit#event-help). Yan runs Unicorn Embassy and answers personally.
+Each link opens a form with your request selected. Yan reads it and replies himself. A simple question is free. If you want him to help run your event, you agree on the work and price first.
 
-## Run a Unicorn Embassy meetup in your city
+| What would you like to do? | What to tell Yan |
+|---|---|
+| [Check my plan](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=plan-review&utm_source=github-kit&utm_medium=readme-contact#event-help) | Share the plan and what you can still change. Yan can point out which assumption to test first and how. |
+| [Get help running my event](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=organize&utm_source=github-kit&utm_medium=readme-contact#event-help) | Say what's booked and which parts you'd like Yan to handle. |
+| [Meet founders in a new market](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=new-market&utm_source=github-kit&utm_medium=readme-contact#event-help) | Which city is your company exploring? Who would you invite, and what do you want to learn from them? |
+| [Sponsor or partner with Unicorn Embassy](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=partner&utm_source=github-kit&utm_medium=readme-contact#event-help) | Who would your team like to meet? What could you help them do? |
+| [Offer a venue](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=venue&utm_source=github-kit&utm_medium=readme-contact#event-help) | Include the city, available dates, number of seats and total guest limit. |
+| [Host a Unicorn Embassy meetup in my city](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=city-lead&utm_source=github-kit&utm_medium=readme-contact#event-help) | Tell Yan where you'd host, who you'd invite and what you could run locally. |
 
-Want to host a local meetup? [See what a city lead does and apply](https://unicornembassy.com/en/city-leads?utm_source=github-kit&utm_medium=readme-city-leads).
+Prefer to write directly? <yan@nerovny.com> · [Telegram](https://t.me/nerovny) · [LinkedIn](https://www.linkedin.com/in/nerovny/)
 
-Looking for a speaker or someone to host with you? Check the [city chats](skills/founder-meetup/data/city-chats.csv).
+Read the [full meetup guide](https://unicornembassy.com/guide?utm_source=github-kit&utm_medium=readme-guide), see [how partnerships work](https://unicornembassy.com/en/partners?utm_source=github-kit&utm_medium=readme-partners) or [what a city lead does](https://unicornembassy.com/en/city-leads?utm_source=github-kit&utm_medium=readme-city-leads).
+
+Looking for a speaker or a co-host? Check the [city chats](skills/founder-meetup/data/city-chats.csv) or [join an upcoming meetup](https://luma.com/unicorn_embassy?utm_source=github-kit&utm_medium=readme-events).
