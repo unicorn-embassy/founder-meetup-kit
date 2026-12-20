@@ -1,11 +1,17 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Get help with your event (Yan replies himself)
+  - name: Get a free check of your event plan (Yan replies himself)
+    url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=plan-review&utm_source=github-kit&utm_medium=issues-plan#event-help"
+    about: Share your plan and the decision you're stuck on.
+  - name: Get help running your event
     url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=organize&utm_source=github-kit&utm_medium=issues-help#event-help"
-    about: Tell Yan what you need him to handle or select feedback on your plan.
-  - name: Propose a partnership or a venue
-    url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=partner&utm_source=github-kit&utm_medium=issues-partner#event-help"
-    about: Describe a partnership or select "Offer a venue" for questions about your space.
+    about: Say what's booked and what you'd like Yan to take on. Work and price are agreed first.
+  - name: Meet founders in a new city (for companies)
+    url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=new-market&utm_source=github-kit&utm_medium=issues-market#event-help"
+    about: Which city is your company exploring, and who would you like to meet there?
+  - name: Offer a venue or propose a partnership
+    url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=venue&utm_source=github-kit&utm_medium=issues-venue#event-help"
+    about: City, dates, seats and guest limit - or what your team could help founders with.
   - name: Host a Unicorn Embassy meetup in your city
     url: "https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=city-lead&utm_source=github-kit&utm_medium=issues-host#event-help"
-    about: Tell Yan about your city and the meetup you could lead.
+    about: Tell Yan about your city and who you'd invite.

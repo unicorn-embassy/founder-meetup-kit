@@ -1,6 +1,6 @@
 ---
 name: founder-meetup
-description: Plan a meetup, pitch night, guest talk or conference. Choose a route, check commitments, seats and schedules, hand over to local leads and track results.
+description: Plan a founder meetup, pitch night or small conference - brief, venue, speakers, sign-ups, run of show and follow-up. Keeps the plan in a local folder and asks before anything is sent, booked or published.
 ---
 
 # Founder Meetup

@@ -2,9 +2,9 @@
 
 Created by [Yan Nerovny](https://nerovny.com/?utm_source=github-kit&utm_medium=credits), founder of Unicorn Embassy. [LinkedIn](https://www.linkedin.com/in/nerovny/)
 
-Unicorn Embassy maintains this kit under MIT. The speaker and partner worksheets, conference controls, judging card and offline desk are project work. The examples are synthetic. Keep the license with copies of the kit.
+Unicorn Embassy maintains this kit under MIT. The speaker and partner worksheets, conference checks, judge card and offline pitch score sheet were written for this kit. The examples are synthetic. Keep the license with copies of the kit.
 
-## References checked for 2.1
+## References (last checked for version 2.1)
 
 These links explain practices we compared. No outside code, artwork, directory, templates or passages are bundled from these sources. Their own terms apply on their sites.
 

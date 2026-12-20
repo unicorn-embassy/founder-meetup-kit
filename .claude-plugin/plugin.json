@@ -1,7 +1,9 @@
 {
   "name": "meetup-kit",
   "version": "2.2.0",
-  "description": "Plan meetups and conferences, check seats and schedules, and track partner commitments.",
-  "author": {"name": "Unicorn Embassy"},
+  "description": "Plan a founder meetup, pitch night or small conference - brief, venue, speakers, sign-ups, run of show and follow-up. Keeps the plan in a local folder and asks before anything is sent, booked or published.",
+  "author": {
+    "name": "Unicorn Embassy"
+  },
   "license": "MIT"
 }
