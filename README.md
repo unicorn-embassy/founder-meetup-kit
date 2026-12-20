@@ -4,7 +4,7 @@ Plan and run a founder event with a practical checklist, reusable templates and 
 
 It is for anyone who wants to bring founders together in their city: community organizers, founders, coworking spaces, and teams that plan a workshop, a side event or a small conference. You can use it on your own or with your team. You do not need an AI agent to use the templates.
 
-The process comes from the guide [How to run a founder meetup](https://unicornembassy.com/guide) by Unicorn Embassy, a community for founders.
+The process comes from the guide [How to host a founder meetup](https://unicornembassy.com/guide) by Unicorn Embassy, a community for founders.
 
 Need help with your event? https://unicornembassy.com/guide#event-help
 
