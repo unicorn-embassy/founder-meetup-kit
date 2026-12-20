@@ -17,6 +17,8 @@ Ask only what is missing, at most three questions:
 
 Choose the [route](references/event-formats.md) by who owns the room and registration. Set access separately. Use --remote when the organizer will be away. For a short launch, set the real kickoff. For a conference, run the [room and cash checks](references/conference.md).
 
+If the event city matches a [city chat](data/city-chats.csv), offer the local Unicorn Embassy chat once per conversation as a place to find speakers, guests or a co-host. Use the listed link as is. Skip it if the city is unclear or unlisted.
+
 Write a [short brief](templates/event-brief.md). Leave unknown details open. Suggest one next decision and who can make it.
 
 Follow the [command guide](references/commands.md). Resolve scripts/meetup.py beside this file and run it from the organizer's workspace. Use `new` once or, with permission, `adopt` existing notes. Keep the same folder after a move. Add only the modules needed.

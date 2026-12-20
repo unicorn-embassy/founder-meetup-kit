@@ -30,7 +30,7 @@ Each of these works on its own.
 | Work with a sponsor | [Work out what to charge](skills/founder-meetup/templates/partner-proposal.md), [agree on terms](skills/founder-meetup/templates/deal.md) and [report the results](skills/founder-meetup/templates/partner-report.md) |
 | Bring people in | [327 places to reach an audience](data/event-places.csv) in 27 countries: where you can post yourself, where you ask an editor and where you offer a partnership. Also, [how to choose among them](skills/founder-meetup/stages/12-distribution.md) |
 | Decide how many sign-ups to accept | [Registration calculator](skills/founder-meetup/templates/registration-calculator.md) |
-| Run a pitch contest | [Judge cards to print](skills/founder-meetup/templates/judge-card.pdf), [rules](skills/founder-meetup/templates/scorecard.md) and a [score sheet that works offline](skills/founder-meetup/templates/pitch-desk.html) |
+| Run a pitch contest | [Judge cards to print](skills/founder-meetup/templates/judge-card.pdf), [rules](skills/founder-meetup/templates/scorecard.md) and an [offline score sheet with a separate pitch timer](skills/founder-meetup/templates/pitch-desk.html) |
 | Let a local team run the evening without you | [Host notes](skills/founder-meetup/templates/host-script.md), [handover](skills/founder-meetup/templates/handover.md) and [backup plan](skills/founder-meetup/templates/backup-plan.md) |
 
 **Why a calculator for sign-ups?** About half the people who sign up for a free event come. Say you have 40 chairs and the venue allows 55 people, including those who stand. With 80 sign-ups you'll usually see about 40 guests. On a popular night, when 65% come, that's 52, and you're still within the limit. The planner tells you when to close registration. For a dinner or a workshop, where everyone needs a seat, it counts every place.
@@ -65,9 +65,9 @@ cd founder-meetup-kit
 python3 skills/founder-meetup/scripts/meetup.py demo
 ```
 
-- The skill's main file is about 4.5 KB. It opens other files only when a task needs them.
+- The skill's main file is about 5 KB. It opens other files only when a task needs them.
 - The planner is plain Python with no packages, no account and no network calls.
-- Without npx: [download the skill](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.1.1/founder-meetup-skill-v2.1.1.zip) and unzip it into `.claude/skills/` or `.agents/skills/`. To check it, run `python3 founder-meetup/scripts/meetup.py selftest` from that folder. If you copy it by hand, keep [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md) with it.
+- Without npx: [download the skill](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.2.0/founder-meetup-skill-v2.2.0.zip) and unzip it into `.claude/skills/` or `.agents/skills/`. To check it, run `python3 founder-meetup/scripts/meetup.py selftest` from that folder. If you copy it by hand, keep [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md) with it.
 - [All commands](skills/founder-meetup/references/commands.md) and [two longer practice runs](examples/practice-runs.md): 40 guests in ten days, 600 guests in four months.
 - Excel and the skill don't sync. Pick one of them for each event.
 
@@ -79,4 +79,10 @@ Did something go wrong at your event that the kit didn't catch? [Describe it](ht
 
 ## Need a hand?
 
-The [full guide](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?utm_source=github-kit) explains the decisions behind these files. If you want someone to check your plan, co-host an event, offer a venue or run meetups in your city, [write to Yan](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?utm_source=github-kit#event-help). Yan runs Unicorn Embassy and answers personally.
+The [full guide](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?utm_source=github-kit) explains the decisions behind these files. If you want someone to check your plan, co-host an event, or offer a venue, [write to Yan](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?utm_source=github-kit#event-help). Yan runs Unicorn Embassy and answers personally.
+
+## Run a Unicorn Embassy meetup in your city
+
+Want to host a local meetup? [See what a city lead does and apply](https://unicornembassy.com/en/city-leads?utm_source=github-kit&utm_medium=readme-city-leads).
+
+Looking for a speaker or someone to host with you? Check the [city chats](skills/founder-meetup/data/city-chats.csv).

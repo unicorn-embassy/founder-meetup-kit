@@ -87,7 +87,7 @@ Use `--dry-run` to preview edits. Set `NO_COLOR` for a terminal without colour. 
 
 ## Manual install
 
-Extract the [skill ZIP](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.1.1/founder-meetup-skill-v2.1.1.zip) into `.agents/skills/` or `.claude/skills/`. Under founder-meetup keep SKILL.md, LICENSE, CREDITS.md and all subfolders. If copying from the kit, also copy the root LICENSE and CREDITS.md beside SKILL.md, the downloads folder for Excel and the root event-places.csv from data into the skill's data folder. From founder-meetup run `python3 ./scripts/meetup.py selftest`. Expect `OK: The venue change and host template both work.` Start a new session.
+Extract the [skill ZIP](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.2.0/founder-meetup-skill-v2.2.0.zip) into `.agents/skills/` or `.claude/skills/`. Under founder-meetup keep SKILL.md, LICENSE, CREDITS.md and all subfolders. If copying from the kit, also copy the root LICENSE and CREDITS.md beside SKILL.md, the downloads folder for Excel and the root event-places.csv from data into the skill's data folder. From founder-meetup run `python3 ./scripts/meetup.py selftest`. Expect `OK: The venue change and host template both work.` Start a new session.
 Other agents can follow [SKILL.md](../SKILL.md) directly.
 
 ## What check can see

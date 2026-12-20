@@ -2,9 +2,26 @@
 <title>Pitch desk | Unicorn Embassy</title>
 <style>
 *{box-sizing:border-box}body{font:16px/1.45 system-ui;color:#10293d;background:#f5f8f7;margin:2rem auto;padding:0 4%;max-width:1150px}section{background:white;border:1px solid #ccd9d8;padding:1rem;margin:1rem 0;overflow:auto;border-radius:.7rem}h1,h2,p{margin:.4rem 0 .75rem}h2{font-size:1.18rem}small,summary{color:#075f5b;font-weight:650}button,input,.load{padding:.5rem .6rem;font:inherit;border:1px solid #98b5b6;border-radius:.3rem;margin:.2rem 0}button,.load{background:#075f5b;color:white;cursor:pointer;display:inline-block}input{width:6.2em;color:#1147a4;font:16px monospace}input:invalid{background:#ffebe3}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #dbe5e4;padding:.3rem .5rem}th{background:#10293d;color:white}.on{background:#e1f3e9}strong{display:block;background:#fff1d8;padding:.7rem}summary{cursor:pointer}details table{font-size:.9rem}#load{width:100%;max-width:15em} @media print{body{padding:0;background:white;margin:0;font-size:10pt}button,details,.controls{display:none}section{border:0;overflow:visible;padding:0}th{color:black}tr{break-inside:avoid}input{width:5em;font-size:9pt}}
+body.room{margin:0;max-width:none;background:#10293d;color:white}
+#timer{min-height:100svh;display:grid;grid-template-rows:1fr auto auto;gap:2vh;text-align:center;padding:2vh 0}
+#clock{align-self:center;font:bold min(30vw,53vh)/1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#timer input{width:4em}
+#timer a{justify-self:end;color:#afc7cc;font-size:clamp(12px,1.25vw,24px);text-decoration:none}
+#timer a:hover{text-decoration:underline}
 </style>
+<template id="display">
+<main id="timer">
+<div id="clock" role="timer">03:00</div>
+<div><label>Minutes <input id="minutes" type="number" min="1" max="99" required value="3"></label>
+<button id="toggle">Start</button> <button id="reset">Reset</button></div>
+<!-- To remove the timer credit, delete the next line. -->
+<a href="https://unicornembassy.com/guide?utm_source=github-kit&amp;utm_medium=pitch-desk" target="_blank" rel="noopener noreferrer">Pitch timer · Founder Meetup Kit by Unicorn Embassy</a>
+</main>
+</template>
+<div id="desk">
 <small>UNICORN EMBASSY &nbsp; / &nbsp; PRIVATE &nbsp; / &nbsp; ONE ROUND</small>
 <h1>Pitch desk</h1>
+<p class="controls"><a href="?timer" target="_blank" rel="noopener">Open pitch timer</a> in a new tab. Share only that tab with the room.</p>
 <p>Keep the ID key on paper. This page works offline. Save a private copy after each team. Closing the tab clears unsaved changes.</p>
 <div class="controls"><label>Teams <input id="nt" type="number" min="2" max="30" value="6"></label>
 <label>Judges <input id="nj" type="number" min="3" max="12" value="5"></label>
@@ -18,6 +35,7 @@
 <section><h2>03 &nbsp; Judge adjustment</h2><div id="offset"></div>
 <p>Use teams seen by everyone as a common baseline. Add the overall baseline mean minus each judge's baseline mean to that judge's card. Average eligible cards. With a full panel the two team means agree. Adjusted values are an index and may leave the 1-5 scale.</p>
 <p>Minimum three scores per team. With an X we also require three common teams. Check all gaps of three or more on a row against paper. Keep real differences. Award shared first place for an exact tie. Never pool separate heats.</p></section>
+</div>
 <script>
 function calc(rows){
  const mean=a=>a.reduce((s,x)=>s+x,0)/a.length
@@ -42,6 +60,50 @@ function calc(rows){
  return {result,base,shift,anchors:anchors.length,partial}
 }
 const el=id=>document.getElementById(id), fmt=x=>x.toFixed(3)
+if(location.search==='?timer'){
+ document.title='Pitch timer'
+ document.body.className='room'
+ document.body.replaceChildren(el('display').content.cloneNode(true))
+ const clock=el('clock'),minutes=el('minutes'),toggle=el('toggle')
+ let remaining=180000,deadline=0,tick
+ function draw(){
+  const seconds=Math.ceil(remaining/1000)
+  clock.textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+  clock.style.color=seconds<=10?'#ff998c':seconds<=60?'#ffd582':'white'
+ }
+ function pause(){
+  clearInterval(tick)
+  deadline=0
+  toggle.textContent=remaining?'Resume':'Time up'
+  toggle.disabled=!remaining
+ }
+ function refresh(){
+  remaining=Math.max(0,deadline-performance.now())
+  draw()
+  if(!remaining)pause()
+ }
+ function reset(){
+  clearInterval(tick)
+  deadline=0
+  minutes.disabled=false
+  toggle.disabled=false
+  toggle.textContent='Start'
+  if(!minutes.validity.valid){clock.textContent='--:--';return}
+  remaining=minutes.valueAsNumber*60000
+  draw()
+ }
+ minutes.oninput=el('reset').onclick=reset
+ toggle.onclick=()=>{
+  if(deadline){refresh();pause();return}
+  if(!minutes.reportValidity())return
+  if(!minutes.disabled)reset()
+  minutes.disabled=true
+  deadline=performance.now()+remaining
+  toggle.textContent='Pause'
+  tick=setInterval(refresh,100)
+ }
+ reset()
+}else{
 let data=[],example=false,dirty=false
 function table(head,body){return '<tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+body.map(r=>'<tr'+(r.includes('Lead')?' class="on"':'')+'>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')}
 function update(){
@@ -71,4 +133,5 @@ el('load').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{c
 el('print').onclick=()=>window.print()
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
 el('make').click()
+}
 </script></html>

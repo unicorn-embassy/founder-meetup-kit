@@ -1,74 +1,429 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/Producer (pypdf)
+/Title (Founder pitch \174 Private judge card)
+/Author (Unicorn Embassy)
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Type /Catalog
+/Pages 2 0 R
 >>
 endobj
 4 0 obj
 <<
-/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Contents 5 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font <<
+/F1 6 0 R
+/F1-0 7 0 R
+/F2 8 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ 9 0 R ]
+/Parent 2 0 R
 >>
 endobj
 5 0 obj
 <<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+/Length 10269
 >>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F2 10 Tf 12 TL ET
+.027451 .372549 .356863 rg
+BT 1 0 0 1 30 806.8898 Tm (UNICORN EMBASSY    /    PITCH NIGHT                                         EARLY PRODUCT     +     PRIVATE) Tj T* ET
+BT /F2 27 Tf 32.4 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 30 771.8898 Tm (Judge card) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 320 785.8898 Tm (One card per team per judge.) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 320 769.8898 Tm (Return to the score desk before you leave.) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 30 733.8898 Tm (Team ID) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 79 731.8898 m 250 731.8898 l S
+BT /F2 10 Tf 12 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 268 733.8898 Tm (Judge ID) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 317 731.8898 m 409 731.8898 l S
+BT /F2 10 Tf 12 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 425 733.8898 Tm (Round) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 474 731.8898 m 565 731.8898 l S
+BT /F2 10 Tf 12 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 30 705.8898 Tm ([   ] Clear to score      [   ] Conflict: tell the chair and stop      [   ] Missed part: hold for review) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 30 684.8898 Tm (Circle the highest level fully shown in each row. Read left to right. Each row counts equally.) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 30 669.8898 Tm (Use only the pitch and Q&A. Score a missing claim as 1. If you missed it, do not guess or enter zero.) Tj T* ET
+.062745 .160784 .239216 rg
+n 30 627.8898 535 26 re f*
+BT /F2 11 Tf 13.2 TL ET
+1 1 1 rg
+BT 1 0 0 1 37 635.8898 Tm (Criterion) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+1 1 1 rg
+BT 1 0 0 1 114 635.8898 Tm (1) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+1 1 1 rg
+BT 1 0 0 1 198 635.8898 Tm (2) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+1 1 1 rg
+BT 1 0 0 1 282 635.8898 Tm (3) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+1 1 1 rg
+BT 1 0 0 1 368 635.8898 Tm (4) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+1 1 1 rg
+BT 1 0 0 1 460 635.8898 Tm (5) Tj T* ET
+.909804 .952941 .945098 rg
+n 30 565.8898 535 62 re f*
+BT /F2 9.6 Tf 11.52 TL ET
+.027451 .372549 .356863 rg
+BT 1 0 0 1 36 614.8898 Tm (Problem) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 113 614.8898 Tm (No user named) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 197 614.8898 Tm (User named,) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 197 604.1898 Tm (task unclear) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 614.8898 Tm (User and task) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 604.1898 Tm (named) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 614.8898 Tm (A real case shows) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 604.1898 Tm (the workaround) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 614.8898 Tm (The case shows its) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 604.1898 Tm (cost in time, money or) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 593.4898 Tm (risk) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 30 565.8898 m 565 565.8898 l S
+BT /F2 9.6 Tf 11.52 TL ET
+.027451 .372549 .356863 rg
+BT 1 0 0 1 36 552.8898 Tm (Product) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 113 552.8898 Tm (No solution) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 113 542.1898 Tm (shown) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 197 552.8898 Tm (A list of features) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 552.8898 Tm (A specific step in) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 542.1898 Tm (the task) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 552.8898 Tm (Example from) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 542.1898 Tm (input to result) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 552.8898 Tm (Same task compared) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 542.1898 Tm (with the old way; limits) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 531.4898 Tm (clear) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 30 503.8898 m 565 503.8898 l S
+.909804 .952941 .945098 rg
+n 30 441.8898 535 62 re f*
+BT /F2 9.6 Tf 11.52 TL ET
+.027451 .372549 .356863 rg
+BT 1 0 0 1 36 490.8898 Tm (Evidence) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 113 490.8898 Tm (No outside) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 113 480.1898 Tm (signal) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 197 490.8898 Tm (Interest or) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 197 480.1898 Tm (sign-ups only) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 490.8898 Tm (A target user) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 480.1898 Tm (tried the core) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 469.4898 Tm (task) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 490.8898 Tm (A user returned or) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 480.1898 Tm (made a real) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 469.4898 Tm (commitment) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 490.8898 Tm (Repeat use or) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 480.1898 Tm (commitments shown) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 469.4898 Tm (with base and dates) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 30 441.8898 m 565 441.8898 l S
+BT /F2 9.6 Tf 11.52 TL ET
+.027451 .372549 .356863 rg
+BT 1 0 0 1 36 428.8898 Tm (Reach) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 113 428.8898 Tm (No buyer or) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 113 418.1898 Tm (route) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 197 428.8898 Tm (Buyer or channel) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 197 418.1898 Tm (only) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 428.8898 Tm (Buyer and a way) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 418.1898 Tm (to reach them) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 428.8898 Tm (Route tried with) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 418.1898 Tm (target buyers) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 428.8898 Tm (Tried route with counts) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 418.1898 Tm (at each step and cost) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 407.4898 Tm (or effort) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 30 379.8898 m 565 379.8898 l S
+.909804 .952941 .945098 rg
+n 30 317.8898 535 62 re f*
+BT /F2 9.6 Tf 11.52 TL ET
+.027451 .372549 .356863 rg
+BT 1 0 0 1 36 366.8898 Tm (Next test) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 113 366.8898 Tm (No test) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 197 366.8898 Tm (A goal only) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 366.8898 Tm (A test with a) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 281 356.1898 Tm (target group) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 366.8898 Tm (A measure and a) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 367 356.1898 Tm (deadline too) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 366.8898 Tm (A cutoff and what) Tj T* ET
+BT /F1 9.6 Tf 11.52 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 459 356.1898 Tm (changes if it is missed) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 30 317.8898 m 565 317.8898 l S
+BT /F2 11 Tf 13.2 TL ET
+.027451 .372549 .356863 rg
+BT 1 0 0 1 30 293.8898 Tm (FOR THE FOUNDER) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.278431 .384314 .458824 rg
+BT 1 0 0 1 176 293.8898 Tm (Use examples. Leave out names and private details.) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 30 268.8898 Tm (What did you see that the team should keep?) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 30 247.8898 m 565 247.8898 l S
+.584314 .670588 .686275 RG
+.6 w
+n 30 226.8898 m 565 226.8898 l S
+BT /F2 11 Tf 13.2 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 30 200.8898 Tm (What is still unclear? Point to one claim.) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 30 179.8898 m 565 179.8898 l S
+.584314 .670588 .686275 RG
+.6 w
+n 30 158.8898 m 565 158.8898 l S
+BT /F2 11 Tf 13.2 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 30 132.8898 Tm (What could they test next? What result would change your mind?) Tj T* ET
+.584314 .670588 .686275 RG
+.6 w
+n 30 111.8898 m 565 111.8898 l S
+.584314 .670588 .686275 RG
+.6 w
+n 30 90.88976 m 565 90.88976 l S
+.909804 .952941 .945098 rg
+n 30 29.88976 535 36 re f*
+BT /F2 10 Tf 12 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 40 50.88976 Tm ([   ] You may ask me about a follow-up. This does not give permission to share my details.) Tj T* ET
+BT /F1 9.5 Tf 11.4 TL ET
+.062745 .160784 .239216 rg
+BT 1 0 0 1 40 36.88976 Tm (Desk: log this card by both IDs. Send only the notes above to the right team after review.) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+BT
+/F1-0 9 Tf
+10.8 TL
+ET
+0.188235 0.384314 0.376471 rg
+BT
+1 0 0 1 157.0848 15 Tm
+(Founder Meetup Kit by Unicorn Embassy \267 unicornembassy\056com\057guide) Tj
+T*
+ET
+Q
+
+endstream
 endobj
 6 0 obj
 <<
-/Author (anonymous) /CreationDate (D:20261220201422+07'00') /Creator (anonymous) /Keywords () /ModDate (D:20261220201422+07'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (Founder pitch | Private judge card) /Trapped /False
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 7 0 obj
 <<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 8 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2356
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
-stream
-Gau0F=``=U&:Vs/fV_K6-4I_[ksNIqS]%);G%J4T9W&CT#tg"F6KMWErUjHH3WR8n,TE%^CdSj*mJ6//+Q25i;89FEi9_@f]d#d)(`,F=-\1_W3#t4^ms@<)otIn_f5\J`#RNJ>m"I`_J&<[kHtXkt!OA6MG9LrN-V;_h`YJE!I=??e0fk*=:N);sY!)s%?HHQ@BB/"_E.7N[_\i)qSK<bSIYQ%n`Q@fCnC4Z,pZ:W*c_L$p0/3A,j6)j8?7[u']sVI4)bD?k+d!]k!B?[CH6h4p+caZ6LYquV_B>UJ^'d5_16V*NLI$0@Ob=[4Mg@X=)/GmTZr6pOOiYg+.bSshhO%0O_&T__DeeJ=FAiB\-5m(KCN&0d(%VBYkb2PZDHDF:Jn&0*qYis7Z./C37%<!=PJAR@Hka2$P2P4#-OsSWrg=G9r)jJKMK:>>;h5arRpcV)NtTcs&lZN\nHTEbP?=/*E)V)r#$tt83"gY1+!b/(#J,.g'\X3rqUa8LqJT'QJ)D/RW0'q87$r9P57r$8nuR1t&RUhR$F;2C%F@.k[M(IqbFa%61<^9_i:j.DbQ3>1)Ks0SgfB0>&1,.^raXeq,u\hYq..Y%%eJY>Pu.*a\U\iQju)WH(sSr)Lq*U47W\K&d7Ja*I&:uCFSR@rkcCojp2<asEGK9J6L.d&h(fO!MC6B7nIEC33WJm=aFPl'!=BRqP1LAg9$/ZW/J&04$C1,2?tS9/J6Y>k3gfQ@D#nLul4,i=5Lp*Gp?tOT/)e-c&2*TB9JQ/V'[ONcT4eB*g!VR/aOe;o\D\hA(\JhkI,B;S'?$9"4EMcphO)B2i'^o2R1oB,SB-c",RPSP;%U;#7%s&>e4gSm?(H^V)IQ4""sL^eFub`.`oW=q\i`D*P5)s%%r<gALkq@fQ]8L(=ga_gpEJsf8qcsd`4:E4`L*iC`HI.=@t<"["M.p7]W_k*"qFePF;1d&?Y>Oa/`M!]\OR[^3YKdtOKO[^a8"&J@u`6fBo/r0ZE!!_ei&oS*b=WJBPqOj<Rr7M'SNHbel\6l[8+g:2YBs]\mCf?b)(8HitZnAQ)N@;l\T2k0_LuEL"L>hme5ku1tESVU@h@KMB9Z@@H\TaQ1nEoRC`k5jK;OJI<SJXHn7tLD1&CQ+Np9dk]$_Oa7'ZE'TD%'L"Ql78LReVm>PVhi#+GGCkbf&)bi8_9R+_p.7qM*kk$C-B%Y'<NNcP9'ooF)Y@mg\p9M+[D2,LADI'(hA:8#JCoJpi&6LLb$;FT<cF^&jVWF7V:)CZR5Z[Rr1W3;GR_Q9]oR6r*q?DMQL6B?$e?T5YH(($N86me_ms*.CN*.JQ!s<gEoNdA?[S[Z=UHLf?Bka"0$pDnsC.g0>X]A$tZ`V<lIb(MVULgSaoJsdID'l>_*OT`,?)+R]\:@SK$+S]sNJ'sl5]<PP;sK[jeEWf+qfJd#eOWMM]%nj)bImr0n(NNDNJ<[WlrgUIG)7nH2e"T0(8UoqGFF9:2X7YW],+@Q]'WHG\rhEQ>[6Bt1Rb#NMSttILE`uE>3^,10@?=UZ`.dWecCluDu'X7Lg?%*0I5?H(mea'eS6:"=P)U#;@0o4=kClD?."p_$D-/*7E-^?h3)V'>ntn+b2$&CHeZ69)9=Q5?mmQ]#Amrg8e"cu`O5(Sdnje\e5<KQPZmKNgP44#6Uk,U;G/MX,'%>32P;"-#ZL.p(PQP66YXu0;k58e_gQiFT>XOS9DaipZ?jg1ic9r[[@^tn'1>rX5X$qGNaO&Eq%W5Z(5u4'#]sf#.#`??GCkZ/Zcj(e$<<%nI5CKs2H<XO\k4uXH-'i45Tq[kl]t.Ghhe(()U5202Dl=Da\k3//argd#J=?6HlYlpX(5QM`G2?DV=*1Pf^gSHQYL0Hmk.'`rbr550!<Mr:.IN454i;55L-uB,=!Qf?ooIjaFo]=LMYU!C*!'tci<*Y>+JEqatpAYhdPgW3U8(Hg\Yjn4RcC)/'m-4UAT]g!'/BU_.:aM8M%TL2U1=-!Go7B15B)RAoA0%RhloZ>7VI`mkoY4)&'*+htR#^<cHkH.q!b5*A>Udl-10W'YIKDD*hPLOU&GBTgg/:OX!>XgM;Bp0d^!3XVcWahNea/j_sek@Nb7\9Agac*t=^"0N[-K;HlUbK3;LC#=f"B`Zf+[gtOO#;A<&FQs`)4Vg\'_jd0QUi,9^)5NpgWg`'Kn]"+0t=e>?9"iu,A$EM7-b]4&E-qc:Eg!:WT:GM3VJSD=U!H;S$)/Ia`!MSoj[8Vt2<JtcnJL'T$8_Af(_Es[h8<`k&[C<?5'GL+'8u:rJh(7JR?p-_96)M5&858E.%k+YmWuH'!<Yq:UFc:l3B[O*8h%<q)GkO@ci;'h~>endstream
+endobj
+9 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 157.0848 12 438.1908 24 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057unicornembassy\056com\057guide\077utm\137source\075github\055kit\046utm\137medium\075judge\055card)
+>>
+/P 4 0 R
+>>
 endobj
 xref
-0 9
+0 10
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000524 00000 n 
-0000000592 00000 n 
-0000000879 00000 n 
-0000000938 00000 n 
+0000000015 00000 n 
+0000000127 00000 n 
+0000000186 00000 n 
+0000000235 00000 n 
+0000000484 00000 n 
+0000010806 00000 n 
+0000010913 00000 n 
+0000011020 00000 n 
+0000011132 00000 n 
 trailer
 <<
-/ID 
-[<c03666fc152df3eeb93d259850d324ca><c03666fc152df3eeb93d259850d324ca>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
+/Size 10
+/Root 3 0 R
+/Info 1 0 R
 >>
 startxref
-3385
+11396
 %%EOF

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 - Unreleased
+
+- Open the pitch timer in a separate tab. Share just that tab to keep scores private.
+- Find the meetup guide on the timer, the judge card and the Today tab.
+- The skill can suggest a local Unicorn Embassy chat once per conversation when the event city matches. The README links to the chats and explains how to apply to host a meetup.
+
 ## 2.1.1 - 2026-12-21
 
 - Enter chairs, the venue limit and accepted sign-ups separately. A free meetup with standing room starts at 50% turnout and checks 65%. Change either rate to fit your crowd.
