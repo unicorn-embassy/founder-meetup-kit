@@ -54,6 +54,8 @@ Add a line that says how you will use these details.
 
 ## Confirmation email
 
+Use the matching entry line on the page and in the email. Remove the other one. For a waitlist, say "You are on the waiting list. Please wait for an offer before you travel."
+
 ```text
 Subject: You're registered for [event name]
 
@@ -64,7 +66,8 @@ You're registered for [event name] on [weekday, date] at [time], [time zone].
 Address: [full address and map link]
 Doors open: [time]
 
-[One useful thing to know before coming.]
+[Open meetup: Please arrive on time. Seats go in order of arrival. You may need to stand. Entry closes when the venue is full.]
+[Seated event: We have reserved your seat. Two days before the event we will ask you to confirm by the stated deadline.]
 
 If your plans change, please cancel here: [link]. Someone on the waiting list can take your place.
 

@@ -14,7 +14,7 @@ from review import check, inspect, outstanding
 from show import pack, registrations, schedule, starter
 
 from plan import FIELDS, ROUTES, COUNTS, launch_tasks, set_seats
-from show import seat_check, final_notes
+from show import seat_check, final_notes, booking_status, options
 from desk import TOOLS, tool_args
 EDITS = dict(done="Record a result", undo="Reopen a task", wait="Record a reply you need",
              unwait="Stop waiting", later="Set a new due date", skip="Mark a task as not needed")
@@ -52,7 +52,14 @@ def parser():
             p.add_argument("--launch", action="store_true", help="Require launch dependencies and proof")
         if name == "close":
             p.add_argument("--strict", action="store_true", help="Fail on manual checks or open tasks too")
+        if name in ("registrations","new","adopt","change"):
+            p.add_argument("--venue-limit", type=int, help="Maximum guests including standing, after crew")
+            p.add_argument("--seating", choices=("seated","standing"), help="Standing requires venue approval and a limit")
+            p.add_argument("--ticket", choices=("free","paid"), help="Paid means prepaid")
+            p.add_argument("--show-rate", type=int, help="Expected turnout in percent (free 50, paid 80)")
+            p.add_argument("--cautious-rate", type=int, help="High turnout in percent (free 65, paid 100)")
         if name == "registrations":
+            p.add_argument("--format",default="meetup",help="Dinner and workshop always require seats")
             for k in ("held", "offers", "replacements"):
                 p.add_argument("--"+k, type=int, default=0)
             p.add_argument("--waitlisted", type=int, help="Default: unconfirmed applications minus live offers")
@@ -60,8 +67,8 @@ def parser():
                 p.add_argument("--"+k, type=int, required=True,
                                help={"target":"Guests you want", "current":"Sign-ups so far",
                                      "capacity":"Guest seats after crew"}[k])
-            p.add_argument("--confirmed", type=int, help="Confirmed seats so far")
-            p.add_argument("--rates", required=True, help="Show-up rates, for example 40,50,60")
+            p.add_argument("--confirmed", type=int, help="Accepted registrations, excluding the waitlist")
+            p.add_argument("--rates", help="Three comparison rates, independent of the booking check")
             continue
         p.add_argument("folder", type=Path, help="Private event folder")
         if name in ("new","adopt","change"):
@@ -180,10 +187,10 @@ def run(a, data):
         return TOOLS[cmd](a, data)
     if cmd == "registrations":
         try:
-            rates = list(map(int, a.rates.split(",")))
+            rates = list(map(int, a.rates.split(","))) if a.rates is not None else None
         except ValueError:
             raise ValueError("Enter whole percentages like --rates 40,50,60.")
-        return registrations(a.target, rates, a.current, a.capacity, a.confirmed, data, a.held, a.offers, a.replacements, a.waitlisted)
+        return registrations(a.target, rates, a.current, a.capacity, a.confirmed, data, a.held, a.offers, a.replacements, a.waitlisted, a.format, options(a))
     if cmd in ("demo","selftest"):
         return demo(cmd == "selftest")
     folder = a.folder.resolve()
@@ -248,6 +255,8 @@ def run(a, data):
             if "room" in event["tasks"]:
                 issues = seat_check(event, data) + issues
             data["rechecks"] = issues
+            if not issues and data.get("seats"):
+                lines.append(booking_status(data["seats"]))
             if issues:
                 lines = [s for s in lines if "Nothing due today" not in s]
                 lines[2:2] = ["", "Check again today", *["! " + s.partition(": ")[2] for s in issues]]
@@ -278,8 +287,8 @@ def run(a, data):
                 data["can_launch"] = not errors
                 data["issues"] = errors
                 success = "Ready for human review."
-                if data["seats"].get("available") == 0:
-                    success += " Waitlist only. Do not promise a seat."
+                if not errors:
+                    success += " " + booking_status(data["seats"])
                 return ["Launch checks - " + heading(event)] + checks(errors,success)
             lines = [("Closing checks" if cmd == "close" else "File checks") + " - " + heading(event)]
             success = "No issues found in the local records checked."
@@ -343,7 +352,7 @@ def run(a, data):
             issues = seat_check(event, data)
             lines.extend("! " + issue.removeprefix("BLOCKED: ") for issue in issues)
             if not issues:
-                lines.append(f"Free to offer: {data['seats']['available']}.")
+                lines.append(booking_status(data["seats"]))
         if not changes and not updated:
             return ["No details changed."]
         if "date" in changes.get("old", {}):

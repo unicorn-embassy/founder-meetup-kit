@@ -1,6 +1,6 @@
 # Local handover
 
-Before doors: open the final pack offline. Confirm the entrance and seat limit, file versions and last page, crew and backups, who may cut time and the plan without a connection. Rehearse a late start. Keep equal pitch time, fixed slots and pack-up. If a team drops out after the draw, leave its slot open. Record conflicts and stop the award if the panel falls short.
+Before doors: open the final pack offline. Confirm the entrance, chairs, approved standing area and total guest limit, file versions and last page, crew and backups, who may cut time and the plan without a connection. Rehearse a late start. Keep equal pitch time, fixed slots and pack-up. If a team drops out after the draw, leave its slot open. Record conflicts and stop the award if the panel falls short.
 
 ## End of evening
 

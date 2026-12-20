@@ -207,6 +207,13 @@ class ReleaseFlows(unittest.TestCase):
         self.message(self.event(),"The venue changed. Please wait for an update.",promises_seat=False)
         self.cli(*self.review)
 
+    def test_open_entry_cannot_promise_a_chair(self):
+        self.ready()
+        self.cli("change","event","--capacity","40","--confirmed","80","--held","0","--offers","0",
+                 "--seating","standing","--venue-limit","55")
+        self.message(self.event(),"Your seat is confirmed.",promises_seat=True)
+        self.assertIn("Standing",self.cli(*self.review,status=1))
+
     def test_count_reduction(self):
         self.ready()
         self.cli("change","event","--capacity","32")

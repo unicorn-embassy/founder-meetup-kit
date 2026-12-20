@@ -34,7 +34,7 @@ class Release(unittest.TestCase):
         with (release.ROOT/"data/event-places.csv").open(encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
         countries = {r["country"] for r in rows} - {"Global"}
-        self.assertIn(f"{len(rows)} places to promote an event",readme)
+        self.assertIn(f"{len(rows)} places to reach an audience",readme)
         self.assertIn(f"in {len(countries)} countries",readme)
         brief = (release.SKILL/"templates/event-brief.md").read_text()
         for field in ("Minimum program","Latest safe switch","Decision owner","Next check"):

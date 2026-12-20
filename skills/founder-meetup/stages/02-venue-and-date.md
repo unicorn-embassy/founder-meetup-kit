@@ -30,7 +30,7 @@ Look for:
 - Local time zone.
 - Setup, event and closing times.
 - Available budget.
-- Seating or standing layout.
+- Chairs, total guest limit after crew and approved standing space.
 - Screen, sound and microphone needs.
 - Food and drink preferences.
 - Accessibility needs.
@@ -64,7 +64,7 @@ For each venue, collect:
 - Name and official link.
 - Area and address.
 - Contact method.
-- Capacity for the proposed layout.
+- Chairs and total guest limit. Can guests use the bar, terrace or next room? Check sight lines and the fallback if it rains.
 - Relevant equipment.
 - Known fees and spending requirements.
 - Available dates, if confirmed.
@@ -170,7 +170,7 @@ Could you please confirm the details below?
 - Event hours: [start and end, local time].
 - Setup and closing hours: [times].
 - Room and layout: [details].
-- Maximum capacity: [confirmed capacity].
+- Guest seats: [chairs]. Maximum guests after crew: [limit]. Approved standing area: [where or none].
 - Equipment included: [details].
 - Food and drink rules: [details].
 - Fees, deposit and minimum spend: [details].
@@ -197,7 +197,7 @@ When written confirmation is available:
 
 - Save the source or a reference to it.
 - Update the date, hours, address and room.
-- Update capacity and equipment.
+- Recheck chairs, venue limit, standing permission and equipment. Run the [registration check](../templates/registration-calculator.md) with existing bookings before inviting more guests.
 - Update the cost plan.
 - Record the venue contact.
 - Record the fallback option or explain why none is available.

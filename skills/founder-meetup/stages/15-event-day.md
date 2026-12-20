@@ -65,7 +65,7 @@ The organizer approves the final program, the email to guests and anything shown
 ## Done when
 
 - The person running the room has the run sheet in text.
-- The door lead can check entry rights and stop entry at capacity.
+- The door lead can stop entry at the venue limit. Check spare chairs and the agreed standing area before doors open.
 - The holding slide is ready and its codes work.
 - The email for the day was previewed and sent.
 - Screen, sound, microphone and slides were tested in the room.

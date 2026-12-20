@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Before launch | Lead | Choose one guest result and a way to see it later | Add a question to the form |
 | Launch | Channel owner | Ask slow calendars first. Give the venue a short post with its own link | Track pending and live separately |
-| Day -7 | Lead | Look at roles, not just totals. Lots of pitches and no judges? Ask for reviewers | Check confirmed seats and gaps |
+| Day -7 | Lead | Look at roles, not just totals. Lots of pitches and no judges? Ask for reviewers | Check pace, high turnout and gaps |
 | Day -3 | Host | Share a new speaker question with prospects. Give guests arrival and cancellation steps | Skip duplicate automatic mail |
 | Day -1 | Door | Recheck route, access and capacity. If full, switch to a waitlist | Check the old invitation on a phone |
 | In the room | Host | Ask who needs help, pair willing guests and show where the answer will appear | Save one question with permission |

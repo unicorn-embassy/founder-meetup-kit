@@ -22,7 +22,7 @@
 - Contact:
 - Last reply:
 - Possible dates:
-- Capacity in our layout:
+- Chairs, guest limit after crew and approved standing space:
 - Setup time:
 - Sound and screen:
 - Food rules:

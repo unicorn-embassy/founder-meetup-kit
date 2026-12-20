@@ -25,15 +25,15 @@ Each of these works on its own.
 | Start with your job | Take this |
 |---|---|
 | Agree on what the event is for | [One-page brief](skills/founder-meetup/templates/event-brief.md) and [formats: dinner, meetup, talk, conference](skills/founder-meetup/references/event-formats.md) |
-| Find a room | [Compare venues and agree on terms](skills/founder-meetup/templates/venue-agreement.md), including what you pay if few guests come |
+| Find a room | [Compare venues and agree on terms](skills/founder-meetup/templates/venue-agreement.md), including standing space and minimum spend |
 | Choose a speaker | [Check what they can teach](skills/founder-meetup/templates/speaker-brief.md) and [rehearse the talk](skills/founder-meetup/templates/talk.md) |
 | Work with a sponsor | [Work out what to charge](skills/founder-meetup/templates/partner-proposal.md), [agree on terms](skills/founder-meetup/templates/deal.md) and [report the results](skills/founder-meetup/templates/partner-report.md) |
-| Bring people in | [327 places to promote an event](data/event-places.csv) in 27 countries, and [how to choose among them](skills/founder-meetup/stages/12-distribution.md) |
+| Bring people in | [327 places to reach an audience](data/event-places.csv) in 27 countries: where you can post yourself, where you ask an editor and where you offer a partnership. Also, [how to choose among them](skills/founder-meetup/stages/12-distribution.md) |
 | Decide how many sign-ups to accept | [Registration calculator](skills/founder-meetup/templates/registration-calculator.md) |
 | Run a pitch contest | [Judge cards to print](skills/founder-meetup/templates/judge-card.pdf), [rules](skills/founder-meetup/templates/scorecard.md) and a [score sheet that works offline](skills/founder-meetup/templates/pitch-desk.html) |
 | Let a local team run the evening without you | [Host notes](skills/founder-meetup/templates/host-script.md), [handover](skills/founder-meetup/templates/handover.md) and [backup plan](skills/founder-meetup/templates/backup-plan.md) |
 
-**Why a calculator for sign-ups?** Say you have 40 places and 67 people sign up. You accept 40 of them and put 27 on a waiting list. If six in ten of the accepted people come, you'll have about 24 guests and 16 empty chairs. The calculator shows how many people to accept and when a larger room is safer.
+**Why a calculator for sign-ups?** About half the people who sign up for a free event come. Say you have 40 chairs and the venue allows 55 people, including those who stand. With 80 sign-ups you'll usually see about 40 guests. On a popular night, when 65% come, that's 52, and you're still within the limit. The planner tells you when to close registration. For a dinner or a workshop, where everyone needs a seat, it counts every place.
 
 ## For a team of volunteers
 
@@ -53,7 +53,7 @@ npx skills add unicorn-embassy/founder-meetup-kit
 
 Then ask: "Use founder-meetup. We're running a 40-seat meetup in ten days. What should we decide today?"
 
-The skill keeps the plan in a local folder. You tell it when a venue or a speaker replies, and it shows what is due and what is still open. It can't send, book or publish anything.
+The skill keeps the plan in a local folder. You tell it when a venue or a speaker replies, and it shows what is due and what is still open. The scripts work only with local files. The skill tells your assistant to ask you before it sends, books or publishes anything.
 
 ### Try a venue change
 
@@ -67,13 +67,13 @@ python3 skills/founder-meetup/scripts/meetup.py demo
 
 - The skill's main file is about 4.5 KB. It opens other files only when a task needs them.
 - The planner is plain Python with no packages, no account and no network calls.
-- Without npx: [download the skill](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.1.0/founder-meetup-skill-v2.1.0.zip) and unzip it into `.claude/skills/` or `.agents/skills/`. To check it, run `python3 founder-meetup/scripts/meetup.py selftest` from that folder. If you copy it by hand, keep [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md) with it.
+- Without npx: [download the skill](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.1.1/founder-meetup-skill-v2.1.1.zip) and unzip it into `.claude/skills/` or `.agents/skills/`. To check it, run `python3 founder-meetup/scripts/meetup.py selftest` from that folder. If you copy it by hand, keep [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md) with it.
 - [All commands](skills/founder-meetup/references/commands.md) and [two longer practice runs](examples/practice-runs.md): 40 guests in ten days, 600 guests in four months.
 - Excel and the skill don't sync. Pick one of them for each event.
 
-## What we tested and what we didn't
+## Where it comes from and how it's tested
 
-The process comes from our own meetups and from [public guides and standards](CREDITS.md). The default deadlines and show-up rates are starting points, not rules. Try them on your event and [tell us where they fail](CONTRIBUTING.md).
+The process comes from our own meetups and from [public guides and standards](CREDITS.md). The repository has tests for the planner, the schedule, a change of venue and the release files, and the examples use made-up events. You can change the default deadlines and show-up rates. Try them on your event and [tell us where they fail](CONTRIBUTING.md).
 
 Did something go wrong at your event that the kit didn't catch? [Describe it](https://github.com/unicorn-embassy/founder-meetup-kit/issues/new/choose) with made-up names. Developers can add it as a test. [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)
 

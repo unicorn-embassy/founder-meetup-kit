@@ -4,7 +4,7 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 import re
-from show import minutes
+from show import minutes, options, policy
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,8 +33,12 @@ COUNTS = ("capacity", "confirmed", "held", "offers")
 
 def set_seats(event, args):
     values = {key:getattr(args,key) for key in COUNTS if getattr(args,key) is not None}
-    if not values:
+    settings = options(args)
+    if not values and not settings:
         return False
+    if args.command == "new" and "capacity" in values:
+        for k in ("confirmed","held","offers"):
+            values.setdefault(k, 0)
     if any(v < 0 for v in values.values()) or values.get("capacity") == 0:
         raise ValueError("Use a positive capacity and non-negative counts.")
     seats = event.setdefault("seats", {})
@@ -43,10 +47,13 @@ def set_seats(event, args):
     if any(values[k] < seats.get(k, 0) for k in values if k != "capacity") and not note:
         raise ValueError("Add --note with evidence for released or reassigned seats.")
     seats.update(values)
-    seats.pop("checked_at", None)
+    seats.update(settings)
+    policy(seats, event.get("format","meetup"), planning=True)
+    if values:
+        seats.pop("checked_at", None)
     if len(values) == len(COUNTS):
         seats["checked_at"] = datetime.now(ZoneInfo(event["timezone"])).isoformat(timespec="seconds")
-    if before and any(before.get(k) != v for k, v in values.items()):
+    if before and any(before.get(k) != v for k, v in (values | settings).items()):
         event["history"].append(dict(action="seats", before=before, after=seats.copy(), note=note))
     return True
 
@@ -317,7 +324,8 @@ def change(event, changes):
     if old.keys() & {"venue","date","start","end"}:
         seats = event.get("seats", {})
         seats.pop("checked_at", None)
-        seats.pop("capacity", None)
+        for key in ("capacity","venue_limit","seating"):
+            seats.pop(key, None)
     event.pop("handover", None)
     event["history"].append(dict(action="change", old=old))
     reopened, materials = [], []

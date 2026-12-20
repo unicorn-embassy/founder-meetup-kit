@@ -42,17 +42,11 @@ Say it in plain words: "two short talks, founder pitches and open conversation",
 
 If several formats fit, show the options and what changes with each: room, team, program, cost. Use [event-sizes.md](../references/event-sizes.md) for the size and [event-formats.md](../references/event-formats.md) for a conference, workshop, side event or market entry event.
 
-## Step 4 - Set the seat target
+## Step 4 - Set a registration target
 
-Registrations and people in the room are different numbers.
+Start with the number of guests you want in the room. Divide by expected turnout and round up. For a free meetup start at 50%, then check the room at 65%. For prepaid tickets try 80% and keep room for everyone. See the [calculator and sources](../templates/registration-calculator.md).
 
-- Guest target: how many people the organizer wants in the room.
-- Attendance rate: people who came ÷ people with confirmed seats, at a similar event.
-- Seats needed: guest target ÷ attendance rate, rounded up.
-
-Check [capacity and forecasts](../templates/registration-calculator.md). Log counts in [registrations.csv](../templates/registrations.csv). Use the Registrations sheet or the registrations command. If there is no similar event, ask the organizer to choose an estimate and label it as an estimate. Calculate a lower and a higher version too.
-
-Do not offer a "standard" attendance rate. It depends on the city, the price, the format and the reminders.
+Check chairs and the total guest limit separately. If standing works, agree where people will stand. For a dinner or workshop reserve one chair per person. If the target needs more room, change the goal or the venue before promising places. Keep a [log](../templates/registrations.csv).
 
 ## Step 5 - Test the brief
 
@@ -73,7 +67,7 @@ The organizer decides the purpose, format, guest target, attendance estimate and
 - The original request is saved and the brief links to it.
 - Five lines are written, each with its source.
 - The format is named in plain words.
-- There is a guest target and a seat target, with the estimate labelled.
+- There is a guest target and a registration target, with the estimate labelled.
 - The host, the greeter and the record keeper are named.
 - The event plan has the city, language, time zone, format and group chat, if there is one.
 
@@ -84,6 +78,6 @@ Do not write to a venue, speaker or partner while the purpose, audience or forma
 ## Output
 
 - The five-line brief.
-- The seat target with its assumptions.
+- The registration target with its assumptions.
 - The event plan with roles and open questions.
 - The first three actions, each with an owner.

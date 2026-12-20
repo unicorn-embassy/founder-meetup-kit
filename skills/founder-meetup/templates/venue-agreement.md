@@ -2,7 +2,7 @@
 
 Shortlist spaces that already host this audience. Ask what matters to each: quiet hours filled, orders at the bar, member access or a useful program. Use the [tracker](venue-tracker.csv) and compare the same layout and hours.
 
-| Option | Hold expires | Usable guest seats | Fixed and required costs | Worst shortfall | Exit cost by date | Time to switch |
+| Option | Hold expires | Guest seats / total guest limit | Fixed and required costs | Worst shortfall | Exit cost by date | Time to switch |
 |---|---|---|---|---|---|---|
 | First | | | | | | |
 | Backup | | | | | | |
@@ -12,7 +12,7 @@ For a bar, test low paid orders × eligible spend. Shortfall = max(0, minimum mi
 ## Get both sides to confirm
 
 - [ ] Exact room and layout ___  date and zone ___  access from ___  doors ___  last sound ___  empty by ___  who opens and locks up ___
-- [ ] Guest capacity after crew and equipment ___  step-free route ___  exits ___  queue and late access ___  backup contact role ___
+- [ ] Chairs ___  guest limit after crew ___  approved standing area ___  step-free route ___  exits ___  queue and late access ___  backup contact role ___
 - [ ] Test at event hour: rear view ___  questions over background noise ___  mic and recording playback ___  power and network under load ___
 - [ ] Outside suppliers, food, signs, conflicting sponsors, photography and guest data limits ___
 - [ ] Included items ___  payment dates ___  refundable amount and conditions ___  if either side cancels, moves or substitutes the room ___

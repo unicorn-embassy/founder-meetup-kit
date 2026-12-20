@@ -9,7 +9,7 @@ Use this before the event page, a post, a poster or an email goes out. If you ca
 - [ ] The venue and date are confirmed in writing.
 - [ ] The weekday matches the date.
 - [ ] The local time and time zone are clear.
-- [ ] Capacity, cost and entry rules are known.
+- [ ] Check seats, venue limit, booking cutoff, cost and entry terms together.
 - [ ] Numbers have a source, and estimates are called estimates.
 - [ ] The text matches the fact sheet, and the fact sheet is current.
 

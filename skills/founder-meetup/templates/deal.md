@@ -8,10 +8,10 @@ Decision: open / agreed in writing / declined / replaced. Evidence and date ___
 | Guest action, exact deliverable, number, slot and staff | | | |
 | Registration owner, shared edits, permitted data and retention | | | |
 | Cash, currency, fees, invoice steps, due and cleared dates | | | |
-| In-kind: accepted quality, delivery test and backup cost | | | |
+| Room, drinks, snacks, photos or video: quantity, quality, handover and backup cost | | | |
 | Supplier paid directly: who orders, who gets refund | | | |
 | Outcome fee: qualifying action, duplicates, proof, cap and disputes | | | |
-| Brand placement, approval window, excluded uses | | | |
+| Credit, audience activity or approved materials in return, review date and excluded uses | | | |
 | Exclusivity: category, territory, dates, exceptions | | | |
 | Stage independence, recording, reuse limits, removal process | | | |
 | Cancellation, room change, sunk costs, replacement or refund | | | |

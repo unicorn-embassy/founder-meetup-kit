@@ -12,7 +12,7 @@ Plan it when registration opens. Use it through the last week.
 
 ## Inputs
 
-- The seat target and current confirmations.
+- Guest target, accepted registrations, live offers and holds.
 - The distribution plan.
 - The final program and pitch line-up.
 - Directions and entry rules.
@@ -20,18 +20,16 @@ Plan it when registration opens. Use it through the last week.
 
 ## Step 1 - Set the checkpoints
 
-Agree with the organizer when you will compare confirmed seats with the target, and which number means "we need to act".
-
-Choose a point to act, for example below half your target at day -7. Check again at day -2.
+Compare sign-ups per day with the pace needed to reach the goal. Recheck after a partner post or a wave of cancellations. One owner closes all pages when the [booking limit](../templates/registration-calculator.md) is reached.
 
 ## Step 2 - Draft the reminders
 
-A simple set:
+Include a cancellation link in each message.
 
-- A week before: a second announcement with a fresh number or new information.
-- Three days before: an email to guests with the final program.
-- The day before: a short reminder.
-- On the day: directions, the arrival time and a contact.
+- A week before: send the program and the entry rule.
+- Two days before a dinner or workshop: ask for confirmation by a local deadline. Offer released seats to the waitlist in order.
+- The day before: check the address and arrival time.
+- On the day: send directions and a contact at the door.
 
 Check which reminders your registration tool already sends, so guests do not get the same message twice.
 
@@ -43,12 +41,10 @@ The subject, the heading and the first line should say different things. Put the
 
 At each checkpoint, show:
 
-- Current registrations.
-- The target.
-- Expected attendance: confirmed seats × the estimated show-up rate.
-- Venue capacity.
+- Applications, accepted registrations and waiting list across all pages.
+- Expected guests and high turnout against chairs and the venue limit.
 
-If the number is low, prepare a short plan: new channels, personal invitations, a partner post or a smaller format. If it is too high, use the waiting list or ask guests to confirm.
+If behind, ask a partner to reach the missing group. At the cutoff switch to a waitlist. Above it, arrange more room or a second session. A stream can help if speakers agree.
 
 ## Step 5 - Preview and schedule
 

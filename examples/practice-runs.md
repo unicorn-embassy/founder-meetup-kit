@@ -15,12 +15,13 @@ Pick one thing guests should learn. Then check how many guests you can accept an
 ```sh
 meetup new ../night --city Lakeport --tz UTC --kickoff 2027-03-09 --date 2027-03-19 --modules talks,pitches --start 18:00 --end 20:00
 meetup status ../night
-meetup registrations --target 40 --capacity 40 --current 67 --confirmed 40 --rates 40,50,60
+meetup registrations --target 40 --capacity 40 --venue-limit 55 --seating standing --current 80 --confirmed 80
+meetup registrations --format dinner --target 40 --capacity 40 --current 80 --confirmed 40
 meetup run-show ../night --pitch-mode contest --pitch-count 6 --judges 3
 meetup delay ../night --minutes 15
 ```
 
-- **Seats.** You have 67 sign-ups. You can accept 40 and put 27 on the waiting list. If six out of ten confirmed guests come, expect about 24 people.
+- **Sign-ups.** The free meetup can take 80 registrations. Expect 40 guests and plan for 52. With 40 chairs, agree where 12 people can stand. Try adding 5 registrations: the forecast rises to 56 and exceeds the venue limit. For the dinner, 40 people get seats and 40 wait.
 - **Contest.** Six pitches take 54 minutes. Allow five more for the rules and five for counting votes. Print 18 cards for three judges and six for a backup judge. If one judge steps aside, only two can score that team. Wait for a third score before giving the award. Without scoring, six pitches take 48 minutes.
 - **Late start.** You have five minutes to spare. Start 15 minutes late and you need ten minutes back. Shorten the welcome or the talk by agreement. Leave time to hand over the microphone and pack up.
 

@@ -26,14 +26,14 @@ Follow the [command guide](references/commands.md). Resolve scripts/meetup.py be
 Start with `today FOLDER --json`. Read event.json and the latest replies before suggesting work. Show what to do today and whose reply is missing. Read only the relevant [stage](stages/).
 
 - Maintain event.json. Record owners, replies, decisions and evidence. Use `wait` for an open question, `done` with proof and `skip` with a reason. A draft is not a delivery.
-- Keep a [source log](templates/fact-sheet.csv). Mark facts Confirmed, Estimate or Open. Resolve conflicts with the organizer. Use only confirmed facts and approved names in public drafts. Keep sign-ups, seats and counted guests separate.
+- Keep a [source log](templates/fact-sheet.csv). Mark facts Confirmed, Estimate or Open. Resolve conflicts with the organizer. Use only confirmed facts and approved names in public drafts. Keep chairs, venue limit, accepted sign-ups and actual attendance separate. Use standing only with permission. Dinners and workshops need one seat per guest.
 - Preview changes with `change --dry-run`. After a decision, apply them locally. Check [old copies and automatic alerts](templates/backup-plan.md), confirm who can still come and run `check`. Mark anything you could not verify.
 - If Excel is primary, use Today there. There is no sync. Without file access, return an updated table of tasks, owners, dates, replies and proof.
 
 ## Open only the tool you need
 
 - Agree on [venue terms](templates/venue-agreement.md) and [speaker or partner work](stages/03-speakers-and-partners.md). Run floor before committing a cost.
-- Check [guest seats](templates/registration-calculator.md), [distribution](stages/12-distribution.md), [covers](stages/06-poster.md) and [copy](stages/07-event-copy.md). Test every path through [registration](stages/08-registration.md). Run `check FOLDER --launch --json` before opening your own invitations.
+- Check [turnout and entry limits](templates/registration-calculator.md), [distribution](stages/12-distribution.md), [covers](stages/06-poster.md) and [copy](stages/07-event-copy.md). Test every path through [registration](stages/08-registration.md). Run `check FOLDER --launch --json` before opening your own invitations.
 - For pitches choose [practice or contest](stages/13-pitch-lineup.md). Keep the offline desk and ballots separate.
 - On guest routes use only the assigned role. Skip full room plans and guest outreach. For a conference use tracks for overlaps and a separate run sheet per room.
 

@@ -120,7 +120,7 @@ def move_report(event, folder, changes):
             changes["notify"] = ["host"]
             return lines + ["Confirm the slot with the host. The host owns guest notices."]
         changes["notify"] = people + ["guests", "people who shared the event"]
-        checks = ["Check the map pin, entrance, seat limit and ticket deadline.",
+        checks = ["Check the map pin, entrance, seats, venue limit, standing area and sign-up cutoff.",
                   "Open the confirmation email and calendar invite as a guest.",
                   "Check sent alerts and scheduled reminders to avoid two notices."]
         changes["platform"] = checks

@@ -74,15 +74,15 @@ def places(a, data):
 
 
 def floor(a, data):
-    """Calculate the minimum price and peak cash gap from JSON"""
+    """Calculate direct costs, optional extras and peak cash gap from JSON"""
     d = json.loads(a.file.read_text(encoding="utf-8"))
     def money(v):
         if type(v) is not int or v < 0:
             raise ValueError("Use non-negative whole minor units in one currency.")
         return v
     net = sum(money(money(cost)-money(saved)) for cost,saved in d["bills"])
-    minimum = net + sum(money(d[k]) for k in ("work","reserve","blocked"))
-    ask = minimum + money(d["margin"])
+    minimum = net + sum(money(d.get(k,0)) for k in ("work","reserve","blocked"))
+    ask = minimum + money(d.get("margin",0))
     balance, gap, at = money(d["cash"]), 0, None
     days = defaultdict(lambda: [0,0])
     for day, outgoing, cleared in d["days"]:

@@ -222,6 +222,93 @@ class Workflows(unittest.TestCase):
         self.save(d)
         self.assertEqual(self.payload("run-show","event")["blocks"][3]["minutes"],7)
 
+    def test_new_capacity_starts_empty(self):
+        self.create("--capacity","40")
+        today = self.payload("today","event")
+        self.assertEqual(today["rechecks"],[])
+        self.assertEqual(today["seats"]["available"],40)
+        self.cli("change","event","--capacity","32")
+        self.assertIn("Recheck",self.cli("today","event"))
+
+    def test_open_registration(self):
+        args = ("registrations","--capacity","40","--venue-limit","55","--seating","standing",
+                "--current","90","--target","40","--confirmed","80")
+        r = self.payload(*args)
+        self.assertEqual((r["expected"],r["cautious"],r["available"],r["waitlisted"]),(40,52,4,10))
+        self.assertEqual(r["scenarios"][1]["needed"],80)
+        self.assertTrue(r["scenarios"][1]["fits"])
+        self.assertEqual(self.payload(*args,"--offers","4")["available"],0)
+        self.assertEqual(self.payload(*args,"--held","3")["available"],0)
+        for extra in (("--offers","5"),("--held","4"),("--cautious-rate","70")):
+            self.assertEqual(self.payload(*args,*extra,status=1)["deficit"],1)
+        for rate in ("0","49","101"):
+            self.cli(*args,"--cautious-rate",rate,status=2)
+
+    def test_dinner_target_is_not_a_booking_instruction(self):
+        result = self.cli("registrations","--format","dinner","--target","40","--capacity","40",
+                          "--current","80","--confirmed","40")
+        self.assertNotIn("80 registrations",result)
+        self.assertIn("two days",result)
+
+    def test_saved_high_rate_and_door_notes(self):
+        self.ready()
+        self.cli("change","event","--venue-limit","55","--seating","standing","--capacity","40",
+                 "--confirmed","80","--held","0","--offers","0")
+        self.cli("change","event","--cautious-rate","70")
+        self.assertEqual(self.payload("check","event","--launch",status=1)["seats"]["cautious"],56)
+        self.cli("change","event","--cautious-rate","65")
+        self.cli("run-show","event")
+        lead = self.cli("pack","event","--role","lead")
+        self.assertIn("Stop entry at 55",lead)
+        self.assertIn("12 may stand",lead)
+
+    def test_paid_scenarios_follow_room_check(self):
+        args = ("registrations","--capacity","40","--venue-limit","55","--target","40",
+                "--current","40","--confirmed","40","--ticket","paid","--seating","standing")
+        r = self.payload(*args)
+        self.assertEqual([s["expected"] for s in r["scenarios"]],[31,32,40])
+        self.cli("new","event","--city","Lakeport","--tz","UTC","--ticket","paid",
+                 "--cautious-rate","65",status=2)
+        self.assertFalse(self.file.exists())
+
+    def test_prepaid_and_seated(self):
+        args = ("registrations","--capacity","40","--venue-limit","55","--target","40",
+                "--current","80","--confirmed","40")
+        paid = self.payload(*args,"--ticket","paid","--seating","standing")
+        self.assertEqual((paid["expected"],paid["cautious"],paid["available"]),(32,40,15))
+        for fmt in ("dinner","workshop"):
+            r = self.payload(*args,"--format",fmt,"--seating","standing")
+            self.assertEqual((r["available"],r["waitlisted"]),(0,40))
+            self.assertIn("Waitlist"," ".join(r["lines"]))
+            self.cli(*args,"--format",fmt,"--offers","1",status=1)
+        self.cli(*args,"--venue-limit","39",status=1)
+        self.cli(*args,"--venue-limit","0",status=2)
+
+    def test_open_launch_and_move(self):
+        self.ready()
+        counts = ("--capacity","40","--confirmed","80","--held","0","--offers","0")
+        self.cli("change","event",*counts,"--seating","standing","--venue-limit","55")
+        launch = ("check","event","--launch")
+        self.assertTrue(self.payload(*launch)["can_launch"])
+        self.assertIn("Waitlist",self.cli("change","event",*counts,"--venue-limit","52"))
+        self.assertEqual(self.payload(*launch)["seats"]["available"],0)
+        self.cli("change","event",*counts,"--venue-limit","51")
+        self.assertEqual(self.payload(*launch,status=1)["seats"]["deficit"],1)
+        self.cli("change","event","--venue","Dock")
+        s = json.loads(self.file.read_text())["seats"]
+        self.assertNotIn("venue_limit",s)
+        self.assertEqual(s["confirmed"],80)
+        self.assertIn("Recheck",self.cli("today","event"))
+        self.assertIn("short by 40",self.cli("change","event",*counts))
+        self.assertIn("4 more",self.cli("change","event",*counts,"--venue-limit","55","--seating","standing"))
+
+    def test_direct_costs_only(self):
+        p = self.cwd/"price.json"
+        p.write_text(json.dumps(dict(bills=[[500,100],[80,0]],cash=480,riskLimit=0,
+                                     days=[["2027-02-01",480,0]])))
+        result = self.payload("floor",str(p))
+        self.assertEqual((result["floor"],result["ask"]),(480,480))
+
     def test_seat_pool(self):
         args = ("registrations","--capacity","40","--current","67","--target","40","--rates","40,50,60")
         self.assertIsNone(self.payload(*args)["scenarios"][-1]["expected"])

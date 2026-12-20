@@ -36,5 +36,5 @@ Use ISO dates. Run `meetup distribution FILE` for current states and checks in d
 
 - Many asked, few live: check moderation after the agreed window. Try another editor only if allowed.
 - Live, no visits: test visibility and audience fit. Visits, no registrations: test mobile form, language and entry friction.
-- Last 48 hours: prioritize warm introductions and already live channels. Check [available seats](../templates/registration-calculator.md) before more outreach. When full, ask for cancellations and release one offer at a time.
+- Last 48 hours: prioritize warm introductions and already live channels. Check [how many more registrations fit](../templates/registration-calculator.md) before more outreach. When full, ask for cancellations and release one offer at a time.
 - After: compare confirmed guests in the missing role per hour of work. Mark what to repeat and why. Do not claim unique guests from overlapping totals.

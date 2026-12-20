@@ -17,7 +17,7 @@
 - [ ] Codes on the holding slide can be scanned from a seat.
 - [ ] The entrance is easy to find, and signs are up if you need them.
 - [ ] The greeter knows what to do with guests who are not on the list.
-- [ ] The door lead knows when to stop entry and how to handle a disputed seat.
+- [ ] The door lead knows the venue limit, where guests can stand, when to stop entry and how to handle a disputed seat.
 - [ ] The photographer knows what to shoot and who does not want to be recorded.
 - [ ] You know the emergency exits and the venue's contact on site.
 

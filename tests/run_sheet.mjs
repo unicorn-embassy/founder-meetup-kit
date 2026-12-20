@@ -56,5 +56,49 @@ for (const file of process.argv.slice(2).length ? process.argv.slice(2) : ["down
   assert.equal(get(today,"C6"),46377);
   assert.match(get(sheet("Start here"),"A4"),/Crew, 20 Dec 2026/);
   assert.equal(get(sheet("Start here"),"B13"),"1 of 14");
-  console.log(file, "OK: time, seats, owners, dates and progress");
+  const reg = sheet("Registrations");
+  put(reg,"A2",40);
+  for (const row of [8,27,47]) {
+    put(reg,"B"+row,90);
+    put(reg,"C"+row,80);
+    put(reg,"D"+row,10);
+  }
+  function plan(inputs,expected) {
+    for (const [cell,value] of Object.entries(inputs)) put(today,cell,value);
+    book.recalculate();
+    for (const [cell,value] of Object.entries(expected)) {
+      const actual = get(today,cell);
+      if (actual !== value) failures.push({inputs,cell,actual,value});
+    }
+  }
+  plan({D2:80,J2:0,K2:0,I5:55,J5:"Standing"},
+       {I9:0.5,J9:0.65,I11:40,J11:52,K11:12,E2:"4 more registrations"});
+  const target = ["C3","E3","F3","G3","E8","F27","E47"].map(c=>get(reg,c));
+  plan({I7:0.55},{I11:44,J11:52});
+  plan({I7:0},{E2:"Check rates"});
+  plan({I7:null,I5:0},{E2:"Check venue limit"});
+  plan({I5:55,B2:"Workshop"},{E2:"Stop - short by 40"});
+  plan({B2:"Meetup",D2:84},{E2:"Waitlist - 0 free",J11:55});
+  plan({D2:85},{E2:"Stop - over by 1",J11:56});
+  plan({D2:80,J7:0.7},{J11:56,E2:"Stop - over by 1"});
+  plan({J7:0.4},{E2:"Check rates"});
+  plan({J7:null,I5:null},{E2:"Set venue limit"});
+  plan({I5:55,J2:3},{E2:"Waitlist - 0 free"});
+  plan({J2:0,K2:5},{E2:"Stop - over by 1"});
+  plan({K2:0,K5:"Paid",D2:40},{I11:32,J11:40,E2:"15 more registrations"});
+  plan({B2:"Dinner"},{E2:"Waitlist - 0 free"});
+  plan({D2:41,K5:"Free"},{E2:"Stop - short by 1"});
+  plan({B2:"Meetup",J5:"Seated",I5:39,D2:40},{E2:"Stop - short by 1"});
+  plan({D2:0},{E2:"Free to offer: 39"});
+  plan({D2:null},{E2:"Fill C, D, J and K"});
+  plan({D2:0,K5:"Paid",I7:null,J7:null},{I9:0.8,J9:1});
+  assert.equal(get(reg,"B4"),1);
+  put(reg,"C8",-1);
+  put(reg,"C27","oops");
+  put(reg,"C47",70.5);
+  book.recalculate();
+  for (const n of [8,27,47]) assert.equal(get(reg,"E"+n),"Check counts");
+  assert.deepEqual(failures,[]);
+  assert.deepEqual(target,[80,0,40,"Target fits",52,40,52]);
+  console.log(file, "OK: time, seats, owners, dates, progress, turnout and waitlist");
 }

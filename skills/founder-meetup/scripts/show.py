@@ -2,6 +2,58 @@
 from datetime import datetime
 
 
+def options(args):
+    return {k: getattr(args, k) for k in ("venue_limit","seating","ticket","show_rate","cautious_rate")
+            if getattr(args, k) is not None}
+
+
+def policy(seats, fmt, *, planning=False):
+    ticket = seats.get("ticket", "free")
+    seating = seats.get("seating", "seated")
+    if ticket not in ("free","paid") or seating not in ("seated","standing"):
+        raise ValueError("Check ticket and seating.")
+    flexible = seating == "standing" and fmt.strip().lower() not in ("dinner","workshop")
+    limit = seats.get("venue_limit", None if flexible else seats.get("capacity"))
+    if not (planning and "venue_limit" not in seats and "capacity" not in seats) and (type(limit) is not int or limit < 1):
+        raise ValueError("Set a positive --venue-limit for this room.")
+    rate = seats.get("show_rate", 80 if ticket == "paid" else 50)
+    high = seats.get("cautious_rate", 100 if ticket == "paid" else 65)
+    if type(rate) is not int or type(high) is not int or not 1 <= rate <= high <= 100:
+        raise ValueError("Use whole percentages: 1 <= show rate <= cautious rate <= 100.")
+    return dict(ticket=ticket, flexible=flexible, venue_limit=limit, show_rate=rate, cautious_rate=high)
+
+
+def forecast(seats, fmt):
+    result = policy(seats, fmt)
+    confirmed, held, offers = (seats[k] for k in ("confirmed","held","offers"))
+    chairs, limit = seats["capacity"], result["venue_limit"]
+    if not result["flexible"]:
+        limit = min(chairs, limit)
+    rate = result["cautious_rate"] if result["flexible"] else 100
+    # Holds are reserved in full. Count every live offer as accepted.
+    high = held + ((confirmed + offers)*rate + 99)//100
+    ceiling = max(0, (limit-held)*100//rate)
+    result.update(expected=(confirmed*result["show_rate"]+50)//100, cautious=high,
+                  standing=max(0, high-chairs) if result["flexible"] else 0,
+                  registration_limit=ceiling, available=max(0,ceiling-confirmed-offers),
+                  deficit=max(0,high-limit))
+    return result
+
+
+def booking_status(s):
+    if s["deficit"]:
+        if s["flexible"]:
+            return (f"BLOCKED: Cautious forecast {s['cautious']} exceeds the venue limit "
+                    f"by {s['deficit']}. Stop bookings and arrange more space or a second session.")
+        return (f"BLOCKED: Room short by {s['deficit']} seats. Stop bookings. "
+                "Secure a larger room or agree releases with affected guests. Recheck all counts.")
+    if not s["available"]:
+        return "Waitlist only. Close registration and offer released places one at a time."
+    if s["flexible"]:
+        return f"Up to {s['available']} more registrations. Stop entry at {s['venue_limit']} guests."
+    return f"Free to offer: {s['available']}."
+
+
 def seat_check(event, data):
     seats = event.get("seats", {})
     data["seats"] = seats.copy()
@@ -12,55 +64,76 @@ def seat_check(event, data):
     values = [seats.get(k) for k in ("capacity","confirmed","held","offers")]
     errors = []
     if not checked or any(type(v) is not int or v < 0 for v in values) or not values[0]:
-        errors.append("BLOCKED: Recheck seats with change: --capacity N --confirmed N --held N --offers N. Stop bookings.")
-    if all(type(v) is int and v >= 0 for v in values):
-        free = values[0] - sum(values[1:])
-        data["seats"].update(available=0 if errors else max(0,free), deficit=max(0,-free))
-        if free < 0:
-            errors.append(f"BLOCKED: Room short by {-free} seats. Stop bookings. Secure a larger room or agree releases with affected guests. Recheck all counts.")
+        return ["BLOCKED: Recheck seats with change: --capacity N --confirmed N --held N --offers N. "
+                "For standing add --seating standing --venue-limit N. Stop bookings."]
+    try:
+        result = forecast(seats, event.get("format","meetup"))
+    except ValueError as exc:
+        return ["BLOCKED: Recheck seats. " + str(exc)]
+    data["seats"].update(result)
+    if result["deficit"]:
+        errors.append(booking_status(result))
     return errors
 
 
-def registrations(target, rates, current, capacity, confirmed, data, held=0, offers=0, replacements=0, waitlisted=None):
+def registrations(target, rates, current, capacity, confirmed, data, held=0, offers=0, replacements=0, waitlisted=None,
+                  fmt="meetup", settings=None):
     if min(target, capacity) < 1 or min(current, held, offers, replacements) < 0:
         raise ValueError("Use positive targets and capacity, and non-negative counts.")
-    if len(rates) != 3 or sorted(set(rates)) != rates or not 0 < rates[0] < rates[-1] <= 100:
+    if rates is not None and (len(rates) != 3 or sorted(set(rates)) != rates or not 0 < rates[0] < rates[-1] <= 100):
         raise ValueError("Use three rising percentages from 1 to 100, for example --rates 40,50,60.")
     if confirmed is None:
         if replacements or waitlisted is not None:
             raise ValueError("Set --confirmed before modelling releases or a waitlist.")
-        free = None
+        if offers > current:
+            raise ValueError("Offers cannot exceed applications.")
     else:
         pending = current - confirmed - offers
         if waitlisted is None:
             waitlisted = pending
         if confirmed < 0 or not 0 <= waitlisted <= pending or replacements > min(confirmed, waitlisted):
             raise ValueError("Check applications, confirmed, offers, waitlist and replacement counts.")
-        free = capacity - held - offers - confirmed
+    counts = dict(capacity=capacity, confirmed=confirmed or 0, held=held, offers=offers, **(settings or {}))
+    result = forecast(counts, fmt)
+    rate, high = result["show_rate"], result["cautious_rate"]
+    ceiling = result["registration_limit"]
+    if confirmed is None:
+        result.update(available=None, expected=None, cautious=None, standing=None)
     data.update(target=target, capacity=capacity, current=current, applications=current,
-                confirmed=confirmed, waitlisted=waitlisted, held=held, offers=offers,
-                available=free, scenarios=[])
-    lines = [f"Applications: {current}. Confirmed: {confirmed if confirmed is not None else 'unknown'}.",
-             f"Guest limit: {capacity}. Held: {held}. Live offers: {offers}."]
+                confirmed=confirmed, waitlisted=waitlisted, held=held, offers=offers, **result, scenarios=[])
+    mode = "standing allowed" if result["flexible"] else "seat required"
+    lines = [f"Seats: {capacity}. Venue limit: {result['venue_limit']}. Entry: {mode}. Ticket: {result['ticket']}.",
+             f"Applications: {current}. Confirmed: {confirmed if confirmed is not None else 'unknown'}. "
+             f"Held: {held}. Live offers: {offers}."]
+    need = (target*100+rate-1)//rate
+    if result["flexible"]:
+        lines.append(f"Goal: {target} guests. At {rate}%: {need} registrations. Booking limit: {ceiling}.")
+    else:
+        lines.append(f"Goal: {target} guests. Booking limit: {ceiling}. Reconfirm two days before.")
     if confirmed is None:
         lines.append("REVIEW: Set --confirmed to estimate attendance. Check the waitlist separately.")
     else:
-        lines.append(f"Waitlisted: {waitlisted}. Free to offer: {max(0,free)}.")
-    lines.append("  Show up    Seats needed    More confirmations    Expected guests")
-    for rate in rates:
+        lines.append(f"Waitlisted: {waitlisted}. Expected at {rate}%: {result['expected']}.")
+        if result["flexible"]:
+            lines.append(f"Cautious at {high}%: {result['cautious']}. May need to stand: {result['standing']}.")
+        else:
+            lines.append(f"Places needed including holds and offers: {result['cautious']}.")
+    low = 78 if result["ticket"] == "paid" else 40
+    for rate in rates or [low, rate, high]:
         need = (target * 100 + rate - 1) // rate
         gap = None if confirmed is None else max(0, need-confirmed)
         expected = None if confirmed is None else (confirmed*rate+50)//100
-        fits = need <= capacity - held
+        fits = need <= ceiling
         data["scenarios"].append(dict(rate=rate, needed=need, remaining=gap, expected=expected,
                                       expected_attendance=expected, fits=fits))
-        lines.append(f"  {rate:>6}%{need:>16}{str(gap if gap is not None else '?'):>22}"
-                     f"{str(expected if expected is not None else '?'):>19}" +
-                     ("" if fits else "  Target exceeds usable seats"))
-    if held + offers + (confirmed or 0) > capacity:
-        lines.append("BLOCKED: Confirmed seats, holds and live offers exceed capacity. Stop bookings.")
-    elif free == 0:
-        lines.append("Use a waitlist. Release only cancelled or expired places.")
+        if rates:
+            lines.append(f"  At {rate}%: need {need} registrations, expect {expected if expected is not None else '?'}. "
+                         + ("Target fits." if fits else "Above booking limit."))
+    if confirmed is not None or result["deficit"]:
+        if confirmed is None:
+            lines.append("BLOCKED: Holds and live offers alone exceed the limit.")
+        else:
+            lines.append(booking_status(result))
     if replacements:
         data["replacement_scenario"] = dict(released=replacements, accepted=replacements,
                                              confirmed=confirmed, waitlisted=waitlisted-replacements)
@@ -237,8 +310,10 @@ def final_notes(event, data):
         errors.append("BLOCKED: replace the pitch placeholder with timed slots")
     if errors:
         return list(dict.fromkeys(errors))
-    seats = event["seats"]
-    return ["", f"Entry: {notes['entrance']} | Limit: {seats['capacity']} | Confirmed: {seats['confirmed']} | "
+    if "cautious" not in data["seats"]:
+        return []
+    seats = data["seats"]
+    return ["", f"Entry: {notes['entrance']} | Seats: {seats['capacity']} | Limit: {seats['venue_limit']} | Confirmed: {seats['confirmed']} | "
             f"Held: {seats['held']} | Live offers: {seats['offers']} | Checked: {seats['checked_at']}",
             f"Lead: {notes['lead']} | Backup: {notes['backup']}",
             "Backups: " + ", ".join(k + ": " + backups[k] for k in sorted(roles)),
@@ -272,7 +347,14 @@ def pack(event, role, data):
             lines.append("[ ] Check consent. Make a test recording and play it back.")
         lines += ["", "If the screen fails", "  Switch to the backup laptop. Give the host the paper notes."]
     else:
-        lines += ["Before doors", "[ ] Confirm the backup lead. Check the entrance, exits and seat limit.",
+        s = data.get("seats", {})
+        if "cautious" in s:
+            if s["flexible"]:
+                lines.append(f"Stop entry at {s['venue_limit']} guests. Plan for {s['cautious']}. "
+                             f"Up to {s['standing']} may stand.")
+            else:
+                lines.append(f"Stop entry at {min(s['capacity'],s['venue_limit'])} guests. Check each reservation.")
+        lines += ["Before doors", "[ ] Confirm the backup lead. Check the entrance, exits, chairs, standing area and venue limit.",
                   "[ ] Agree who controls entry and who can cut a late item.",
                   "", "Before you leave", "[ ] Return equipment. Record actual times. Guest count optional.",
                   "[ ] List missing files, promises and who will follow up."]

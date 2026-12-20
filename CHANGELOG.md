@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.1 - 2026-12-21
+
+- Enter chairs, the venue limit and accepted sign-ups separately. A free meetup with standing room starts at 50% turnout and checks 65%. Change either rate to fit your crowd.
+- The planner shows when to close sign-ups. Dinners and workshops still need a seat for each guest. The invitation and reminders explain how to cancel.
+- A new event with a room size starts with zero bookings. Moving rooms keeps your guest list and asks you to check the new space.
+- Start a partner offer with the venue and food bills. You can trade services or supplies for credit or approved material. Team time is optional.
+
+Existing version 2 event files still open with seats required. Choose standing only after the venue agrees. Copy your inputs into a fresh workbook.
+
 ## 2.1.0 - 2026-12-20
 
 - Find out where to promote an event: 327 places in 27 countries, plus worldwide ones, with rules and a link check date.

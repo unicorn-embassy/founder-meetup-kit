@@ -10,4 +10,6 @@ Pick the decision you have to make. Keep the completed sheets private.
 | Can we keep our word? | [Deal sheet](../templates/deal.md) and [promises](../templates/promises.csv) | No owner, slot, rights or proof for a promised result. |
 | Can we close? | [Partner report](../templates/partner-report.md) | Missing proof or an unresolved replacement. Send only confirmed progress with approval. |
 
+Price the venue first, then food if you need it. Match each direct cost to a partner who could cover it in cash or in kind. Try exchanging space, video, photos, drinks or snacks for a credit, time with interested guests or approved material. Agree on reuse rights before offering clips. Add team and reporting time if you run events for profit.
+
 For a co-host, settle who owns registration, production costs and the last call on changes first. Use the [message checklist](../templates/messages.md) after choosing a role. Get separate approval for each send and commitment.

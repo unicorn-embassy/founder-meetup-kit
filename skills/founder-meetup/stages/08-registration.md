@@ -14,8 +14,8 @@ Use it when the title, date, time and copy are ready. It also helps when an exis
 
 - The approved event page text and image.
 - The fact sheet.
-- Confirmed venue capacity.
-- The seat target from stage 01.
+- Chairs and total venue limit after crew.
+- The registration target from stage 01.
 - The registration tool. Luma, Eventbrite and Google Forms are examples. See [free-tools.md](../references/free-tools.md).
 
 ## Step 1 - Create a private draft
@@ -33,9 +33,9 @@ Tell guests how their details will be used. Check the rules on personal data in 
 
 ## Step 3 - Set capacity and the waiting list
 
-The seat target is a planning number. It does not change how many people the room can hold.
+Use the [calculator](../templates/registration-calculator.md) to set one sign-up cutoff across all pages. Where standing is allowed, plan for a busy night. For a dinner or workshop, count each accepted guest, hold and live offer in full.
 
-Set one shared limit before opening. Test the last seat, the first waitlist message, an expired offer and a cancellation. Repeat through each listing. Check the final event ID after every redirect.
+State the entry rule on the page and in the confirmation. Test the last registration, the first waitlist message, an expired offer and a cancellation through each listing. Check the final event ID after every redirect.
 
 ## Step 4 - Write the automatic emails
 

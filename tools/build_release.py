@@ -45,7 +45,7 @@ SKILL_FILES = {
 REVIEWED = {
     "cover.png": "47ee050385b2d699c028f05975150e50800f651b4c372e953b37fab2ae3e3b1c",
     "judge-card.pdf": "4adfe8773c9d3bdca143e79a3bfdaef549d0872ddcc15af275b95d0cbc27d80c",
-    "event-planner.xlsx": "548e0cd759d8dccf9e0b8637c17cbb15c675c702994591d0849f16f999e80dc9",
+    "event-planner.xlsx": "7c44996ee1fe6f34303806c9fced84ace54934b7789b0398ff01bcbdce0c6e52",
 }
 PLACE_HEADER = "id,level,posting_rules,site_timing,name,url,country,city,region,type,audience,free_submission,suggested_days_before,who_can_submit,how_to_submit,watch_out_for,link_checked"
 

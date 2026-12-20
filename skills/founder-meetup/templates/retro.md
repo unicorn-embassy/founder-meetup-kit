@@ -8,7 +8,7 @@ Who took part:
 | | Plan | Result | Source (count or estimate) |
 |---|---|---|---|
 | Registrations | | | |
-| Confirmed seats | | | |
+| Accepted registrations | | | |
 | Guests (optional) | | | |
 | Attendance rate | | | |
 | Costs | | | |

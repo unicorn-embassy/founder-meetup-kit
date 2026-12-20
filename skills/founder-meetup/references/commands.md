@@ -30,7 +30,20 @@ Copy a task name in quotes. Edit owners in event.json.
 - `wait` records a question. Add `--approval` for a decision. Use `unwait` when the reply comes.
 - `later ../night "Guest list" --until 2027-01-03 --note "Check new totals"` sets a due date.
 - `skip` needs a reason. You cannot skip launch requirements for this route. Use `undo` to reopen a task and its dependent decisions.
-- Record guest seats after crew: `meetup change ../night --capacity 40 --confirmed 34 --held 2 --offers 2`. This leaves two seats. Supply all four counts together, including zeros. Only a complete check sets seats.checked_at. A room or time change clears the limit and check time but keeps existing promises. To reduce confirmations, holds or offers, add a reason, for example `--note "Two guests cancelled by email"`. The event history keeps both counts and the reason. Use the waitlist at zero. Run `check ../night --launch` before invitations. Recording invitations as done can still show warnings. Fix them before you send more.
+
+## Check registrations
+
+`new` with `--capacity 40` starts with 40 guest chairs and zero bookings unless counts are supplied. Existing version 2 plans default to seated entry and use the chairs as the guest limit. For an existing guest list, supply all four counts together, even zeros. Only a complete check sets seats.checked_at.
+
+```sh
+meetup change ../night --capacity 40 --venue-limit 55 --seating standing --confirmed 80 --held 0 --offers 0
+meetup check ../night --launch
+```
+
+- `--capacity` is chairs. `--venue-limit` is total guests allowed at once after crew, including standing. Use `--seating standing` only with venue approval and no seat promise. Choose `--seating seated` for fixed places. Dinner and workshop always require seats.
+- Use `--ticket free` (default 50%, high 65%) or `--ticket paid` (prepaid, 80%, high 100%). Override with `--show-rate 55 --cautious-rate 70`. A saved override stays in effect until changed. For a one-off calculation, use [registrations](../templates/registration-calculator.md). Its optional `--rates 40,50,60` compares scenarios without changing the booking rule.
+- For a seated event, `--capacity 40 --confirmed 34 --held 2 --offers 2` leaves two seats. To reduce confirmations, holds or offers, include evidence such as `--note "Two guests cancelled by email"`. The history keeps both counts and the reason.
+- A room or time change clears chairs, venue limit, standing permission and check time. Keep existing promises and re-enter the counts for the new room. Use the waitlist at zero availability. Check launch again and resolve warnings before sending more.
 
 ## Change the venue
 
@@ -41,6 +54,7 @@ meetup unwait ../night Venue
 meetup change ../night --venue Loft --map https://example.org/loft --dry-run
 meetup change ../night --venue Loft --map https://example.org/loft
 meetup done ../night Venue --note "Loft confirmed date, seats, entrance and backup in writing"
+meetup change ../night --capacity 40 --venue-limit 55 --seating standing --confirmed 80 --held 0 --offers 0
 meetup check ../night
 ```
 
@@ -73,7 +87,7 @@ Use `--dry-run` to preview edits. Set `NO_COLOR` for a terminal without colour. 
 
 ## Manual install
 
-Extract the [skill ZIP](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.1.0/founder-meetup-skill-v2.1.0.zip) into `.agents/skills/` or `.claude/skills/`. Under founder-meetup keep SKILL.md, LICENSE, CREDITS.md and all subfolders. If copying from the kit, also copy the root LICENSE and CREDITS.md beside SKILL.md, the downloads folder for Excel and the root event-places.csv from data into the skill's data folder. From founder-meetup run `python3 ./scripts/meetup.py selftest`. Expect `OK: The venue change and host template both work.` Start a new session.
+Extract the [skill ZIP](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.1.1/founder-meetup-skill-v2.1.1.zip) into `.agents/skills/` or `.claude/skills/`. Under founder-meetup keep SKILL.md, LICENSE, CREDITS.md and all subfolders. If copying from the kit, also copy the root LICENSE and CREDITS.md beside SKILL.md, the downloads folder for Excel and the root event-places.csv from data into the skill's data folder. From founder-meetup run `python3 ./scripts/meetup.py selftest`. Expect `OK: The venue change and host template both work.` Start a new session.
 Other agents can follow [SKILL.md](../SKILL.md) directly.
 
 ## What check can see
@@ -98,7 +112,7 @@ Run `check ../night`. Register each item, including automatic emails and externa
 
 After checking a changed item, set stale to false. For a live page record verified as described below. List everyone in a cut under includes. Register each attachment by its relative file name in exactly one local material. Under that material set includes to the people in the file, or [] if empty. For example, to attach show.mp4 put "show.mp4" in attachments and use the full record above. For each local release store `{"decision":"yes","version":"file digest from check"}` instead of "no", only after permission for that cut and use. A new edit needs new permission. The file digest differs from the message approval. Copies with the same content must agree on participants and permissions. Review calendar and email files by hand even if renamed. Record the file version in manual_checks.
 
-For a seat confirmation, count the seat first. The review checks the current totals and a change needs fresh approval. For a move notice or other message that promises no seat, set `promises_seat` to false. Without that field, the review assumes a seat is promised.
+For a seat confirmation, count the seat first. Standing registration cannot promise a chair. Make the entry terms clear and set `promises_seat` to false for that message. The review checks the current totals and a change needs fresh approval. For a move notice or other message that promises no seat, set `promises_seat` to false. Without that field, the review assumes a seat is promised.
 
 Run `review-message ../night invitation --recipient team-a`. A decision means the organizer selected that person for this offer. First show the exact action and obtain explicit send approval. Only then copy the printed version into approved and log who approved it. Run again. Clear expired approval before a new review. Record delivery as sent or unknown to stop retries. Never infer consent from a matching version.
 

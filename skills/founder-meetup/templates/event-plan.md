@@ -10,11 +10,11 @@ Last updated: [date] by [name]
 - Format:
 - Date, start and end:
 - Venue:
-- Venue capacity in our layout:
+- Guest seats / venue limit after crew / standing area:
 - Group chat:
 - Registration page:
 - Guest target:
-- Confirmed seats needed:
+- Registration target / booking limit / waitlist:
 
 Take confirmed values from the fact sheet. Write "open" where there is no answer yet.
 

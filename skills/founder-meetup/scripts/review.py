@@ -143,7 +143,10 @@ def inspect(event, root, name, recipient=None, *, attachment=False, hashes=None)
         if item.get("promises_seat") is not False:
             snapshot["_seats"] = event.get("seats", {})
             if recipient is not None:
-                lines.extend(seat_check(event, {}))
+                check_data = {}
+                lines.extend(seat_check(event, check_data))
+                if check_data["seats"].get("flexible"):
+                    lines.append("BLOCKED: Standing entry cannot promise a chair. Check the entry terms.")
     if recipient is not None:
         if any(line.startswith("NOT CHECKED") for line in lines):
             lines.append("BLOCKED: complete manual review before approval")
