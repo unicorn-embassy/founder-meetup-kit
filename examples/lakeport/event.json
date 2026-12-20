@@ -1,0 +1,267 @@
+{
+  "schema_version": 2,
+  "id": "lakeport",
+  "city": "Lakeport",
+  "timezone": "Europe/Lisbon",
+  "format": "meetup",
+  "modules": [
+    "partners",
+    "pitches",
+    "public",
+    "recording",
+    "talks"
+  ],
+  "facts": {
+    "date": "2027-03-19",
+    "venue": "Loft",
+    "map": "https://example.org/loft",
+    "speakers": "Maker",
+    "partners": "Bench",
+    "teams": "Kite;Reed",
+    "deck": "v1"
+  },
+  "tasks": {
+    "brief": {
+      "status": "Done",
+      "owner": "Organizer",
+      "note": "One customer test per team, free room, 32 guests"
+    },
+    "room": {
+      "status": "Done",
+      "owner": "Lead",
+      "note": "Loft confirmed 40 guest seats, exit 20:00"
+    },
+    "speakers": {
+      "status": "Done",
+      "owner": "Host",
+      "note": "Maker reconfirmed; prior bio retained"
+    },
+    "partner": {
+      "status": "Done",
+      "owner": "Lead",
+      "note": "Bench reconfirmed recorder, credit and recap link"
+    },
+    "page": {
+      "status": "Done",
+      "owner": "Editor",
+      "note": "Map and automatic mail replaced"
+    },
+    "launch": {
+      "status": "Done",
+      "owner": "Lead",
+      "note": "Simulated notice; ticket cutoff moved"
+    },
+    "campaign": {
+      "status": "Done",
+      "owner": "Editor",
+      "note": "Draft and owner set"
+    },
+    "mix": {
+      "status": "Done",
+      "owner": "Door",
+      "note": "36 bookings, 4 waitlisted separately"
+    },
+    "lineup": {
+      "status": "Done",
+      "owner": "Host",
+      "note": "Kite and Reed PDFs plus three judges"
+    },
+    "media": {
+      "status": "Done",
+      "owner": "Camera",
+      "note": "Talk only, no pitches or audience"
+    },
+    "reminder": {
+      "status": "Done",
+      "owner": "Door",
+      "note": "Directions in platform notice"
+    },
+    "show": {
+      "status": "Done",
+      "owner": "Host",
+      "note": "v1, 19 pages, backup tested"
+    },
+    "day": {
+      "status": "Done",
+      "owner": "Lead",
+      "note": "30 checked in, six cards returned"
+    },
+    "close-page": {
+      "status": "Done",
+      "owner": "Editor",
+      "note": "Tickets disabled, calendar checked"
+    },
+    "thanks": {
+      "status": "Done",
+      "owner": "Host",
+      "note": "Day 1 pilot question"
+    },
+    "cards": {
+      "status": "Done",
+      "owner": "Host",
+      "note": "Six private sheets, three per team"
+    },
+    "publish": {
+      "status": "Done",
+      "owner": "Editor",
+      "note": "Only approved talk; link delivered"
+    },
+    "report": {
+      "status": "Done",
+      "owner": "Lead",
+      "note": "Proof and link in report"
+    },
+    "follow": {
+      "status": "Done",
+      "owner": "Host",
+      "note": "Both teams tried the first question"
+    },
+    "retro": {
+      "status": "Done",
+      "owner": "Lead",
+      "note": "Keep warm-up, protect the talk start, next brief saved"
+    }
+  },
+  "materials": {
+    "invite": {
+      "file": "invitation.md",
+      "uses": [
+        "date",
+        "map",
+        "venue",
+        "teams",
+        "partners"
+      ]
+    },
+    "tickets": {
+      "external": true,
+      "uses": [
+        "date",
+        "venue"
+      ],
+      "verified": "Practice: March 19, closed"
+    }
+  },
+  "history": [
+    {
+      "action": "change",
+      "old": {
+        "date": "2027-03-12",
+        "venue": "Mill",
+        "map": "https://example.org/mill"
+      }
+    }
+  ],
+  "show": {
+    "version": "v1",
+    "start": "18:00",
+    "end": "20:00",
+    "clear": 10,
+    "blocks": [
+      {
+        "name": "Door and open mic",
+        "minutes": 20,
+        "pages": 1,
+        "crew": {
+          "host": "A",
+          "screen": "B",
+          "door": "C",
+          "timer": "D"
+        }
+      },
+      {
+        "name": "Pairs and welcome",
+        "minutes": 10,
+        "pages": 2,
+        "crew": {
+          "host": "A",
+          "screen": "B",
+          "door": "C",
+          "timer": "D"
+        }
+      },
+      {
+        "name": "Pilot talk",
+        "minutes": 15,
+        "pages": 4,
+        "crew": {
+          "host": "A",
+          "screen": "B",
+          "door": "C",
+          "timer": "D"
+        },
+        "at": "18:30"
+      },
+      {
+        "name": "Questions",
+        "minutes": 10,
+        "pages": 1,
+        "crew": {
+          "host": "A",
+          "screen": "B",
+          "door": "C",
+          "timer": "D"
+        }
+      },
+      {
+        "name": "Pitch rules",
+        "minutes": 5,
+        "pages": 1,
+        "crew": {
+          "host": "A",
+          "screen": "B",
+          "door": "C",
+          "timer": "D"
+        }
+      },
+      {
+        "name": "Kite then Reed",
+        "minutes": 0,
+        "pages": 8,
+        "crew": {
+          "host": "A",
+          "screen": "B",
+          "door": "C",
+          "timer": "D"
+        },
+        "pitch": 2,
+        "judges": 3,
+        "spares": 2,
+        "talk": 3,
+        "questions": 4,
+        "switch": 1
+      },
+      {
+        "name": "Vote and thanks",
+        "minutes": 5,
+        "pages": 1,
+        "crew": {
+          "host": "A",
+          "screen": "B",
+          "door": "C",
+          "timer": "D"
+        }
+      },
+      {
+        "name": "Meet",
+        "minutes": 25,
+        "pages": 1,
+        "crew": {
+          "host": "A",
+          "screen": "B",
+          "door": "C",
+          "timer": "D"
+        }
+      }
+    ]
+  },
+  "registration_open": false,
+  "promises": [
+    {
+      "item": "Recorder credit and link",
+      "proof": "Recap and slide 18",
+      "delivered": true
+    }
+  ],
+  "example": "All details are fictional. No messages were sent."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "meetup-kit",
+  "version": "2.0.0",
+  "description": "Plan a founder meetup, run a pitch night and follow up for 30 days.",
+  "author": {"name": "Unicorn Embassy"},
+  "license": "MIT"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "unicorn-embassy",
+  "owner": {
+    "name": "Unicorn Embassy"
+  },
+  "plugins": [
+    {
+      "name": "meetup-kit",
+      "source": "./"
+    }
+  ],
+  "metadata": {
+    "description": "Local tools for founder communities."
+  }
+}

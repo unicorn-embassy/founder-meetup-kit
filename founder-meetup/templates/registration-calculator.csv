@@ -1,5 +1,0 @@
-Guest target,Estimated attendance rate,Registration target,Current registrations,Registrations still needed,Expected attendance,Version
-,,"=IF(OR(A2="""",B2=""""),"""",ROUNDUP(ROUND(A2/B2,6),0))",,"=IF(OR(C2="""",D2=""""),"""",MAX(C2-D2,0))","=IF(OR(D2="""",B2=""""),"""",ROUND(D2*B2,0))",My estimate
-,,"=IF(OR(A3="""",B3=""""),"""",ROUNDUP(ROUND(A3/B3,6),0))",,"=IF(OR(C3="""",D3=""""),"""",MAX(C3-D3,0))","=IF(OR(D3="""",B3=""""),"""",ROUND(D3*B3,0))",Lower estimate
-,,"=IF(OR(A4="""",B4=""""),"""",ROUNDUP(ROUND(A4/B4,6),0))",,"=IF(OR(C4="""",D4=""""),"""",MAX(C4-D4,0))","=IF(OR(D4="""",B4=""""),"""",ROUND(D4*B4,0))",Higher estimate
-"Fill in columns A, B and D. Enter the rate as a percentage, for example from your own past event. There is no standard rate.",,,,,,Note

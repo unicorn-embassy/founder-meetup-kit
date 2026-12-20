@@ -1,82 +1,76 @@
 # Founder Meetup Kit
 
-Plan and run a founder event with a practical checklist, reusable templates and an AI skill for Claude Code, Codex and other agents.
+Running your first founder meetup or pitch night?
+Enter the date to see what to do today and whose reply you need.
+Make a timed plan for the host and keep track of what you promised guests.
 
-It is for anyone who wants to bring founders together in their city: community organizers, founders, coworking spaces, and teams that plan a workshop, a side event or a small conference. You can use it on your own or with your team. You do not need an AI agent to use the templates.
+| [**Download the Excel planner**](https://github.com/unicorn-embassy/founder-meetup-kit/raw/refs/heads/main/downloads/event-planner.xlsx) | [**Install for your AI agent**](#install) |
+| --- | --- |
 
-The process comes from the guide [How to host a founder meetup](https://unicornembassy.com/guide) by Unicorn Embassy, a community for founders.
+Try a move: the venue cancels a week before the meetup.
+Find the old address in two drafts and see what to tell guests.
 
-Need help with your event? https://unicornembassy.com/guide#event-help
+From the kit folder, with Python 3.11 or later:
 
-## What is inside
+```sh
+python3 skills/founder-meetup/scripts/meetup.py demo
+```
 
-| Part | What it is for |
-|---|---|
-| [downloads/event-planner.xlsx](downloads/event-planner.xlsx) | One spreadsheet with the brief, the checklist, facts, venues, speakers, registrations, channels, run sheet, follow-up and review |
-| [founder-meetup/SKILL.md](founder-meetup/SKILL.md) | Instructions for an AI agent |
-| [founder-meetup/stages/](founder-meetup/stages/) | 17 stages, from the brief to the review. Each one has steps, approvals and a "done when" list |
-| [founder-meetup/templates/](founder-meetup/templates/) | The event brief, messages to venues, speakers and guests, the run sheet, trackers and emails |
-| [founder-meetup/checklists/](founder-meetup/checklists/) | The full task list (141 tasks) and short lists for publishing, the event day and the days after |
-| [founder-meetup/references/](founder-meetup/references/) | How to adapt the process to 20, 50 or 150 guests, to other formats, and which tools to start with |
+![Today's tasks, the host's notes and the evening plan](docs/cover.png)
 
-The task list was rewritten for any organizer, so its tasks do not match the steps in the guide one to one.
+## I want to...
 
-## Use it without an agent
+- [Plan my first meetup](https://unicornembassy.com/en/templates/meetup-planning-checklist) - [write a short brief](skills/founder-meetup/templates/event-brief.md)
+- [Work out how many sign-ups I need](https://unicornembassy.com/en/tools/event-attendance-calculator)
+- [Ask a venue for a room](https://unicornembassy.com/en/templates/venue-request-email)
+- [Plan the evening](https://unicornembassy.com/en/templates/run-of-show) - [get the host script](skills/founder-meetup/templates/host-script.md)
+- [Change the venue](skills/founder-meetup/references/commands.md#change-the-venue) - [check every place guests might see the old address](skills/founder-meetup/templates/backup-plan.md#if-the-date-or-venue-changes)
+- [Write a partner report](skills/founder-meetup/templates/partner-report.md)
+- [Print judge sheets](skills/founder-meetup/templates/scorecard.md) - one per team per judge
 
-1. Open `downloads/event-planner.xlsx` in Excel, Google Sheets or LibreOffice.
-2. Fill in the Event brief tab, then set your guest target in the Registrations tab.
-3. Go through the Checklist tab from top to bottom. Open the stage file when you need more detail, and copy messages from the templates folder.
+**Using Excel?** Save a private copy of the [workbook](downloads/event-planner.xlsx).
+On **Today**, enter your date and choose Dinner, Meetup or Full.
+Filter **Action** for Today and Overdue. Mark tasks you can skip as Not needed.
 
-The `.md` files are plain text. They open in any text editor and look best on GitHub.
+![A venue cancels. Find the old map, fix the drafts and check them again.](docs/demo.gif)
 
-## Install it for Claude Code or Codex
+## Install
 
-1. Download this repository as a ZIP, unzip it and find the `founder-meetup` folder that contains `SKILL.md`.
-2. Copy that folder into your project: `.claude/skills/` for Claude Code or `.agents/skills/` for Codex. Create the folder if it does not exist.
-3. Start a new session in your project and ask: "Use the founder-meetup skill to help me plan an event in [city]."
+Choose one option. For Codex or Claude Code, run the [Skills CLI](https://skills.sh/docs/cli) in your project:
 
-The result should look like `.claude/skills/founder-meetup/SKILL.md` or `.agents/skills/founder-meetup/SKILL.md`. Folders that start with a dot are hidden by default on a Mac. Press Cmd+Shift+. in Finder to see them.
+```sh
+npx skills add unicorn-embassy/founder-meetup-kit
+```
 
-If your agent does not support skills, give it the `founder-meetup` folder and ask it to follow `SKILL.md` as instructions.
+Or install the [Claude Code plugin](https://code.claude.com/docs/en/plugins/install#add-and-install-from-your-shell) with Claude Code 2.1.292 or later:
 
-## First prompts
+```sh
+claude plugin install meetup-kit --marketplace unicorn-embassy/founder-meetup-kit
+```
 
-**Plan a new event**
+Start a new session. For the plugin, type `/meetup-kit:founder-meetup`.
+Try this request:
 
-> Use the founder-meetup skill. I want to organize a free founder meetup in [city] for [audience]. Help me write the brief and decide what to do first.
+> Use founder-meetup. I want 30 founders in Lisbon to meet their first customers.
+> We have three weeks and no room yet. What should I do today?
+> Keep all messages as drafts.
 
-**Review an existing plan**
+**Working offline?** [Start a local event](skills/founder-meetup/references/commands.md) with Python 3.11 or later.
+The scripts use local files. They cannot send messages or publish pages.
+Keep each event outside the kit. The planner and Excel do not sync.
 
-> Use the founder-meetup skill to review my event plan. Show me what is missing, what needs approval and what might stop us from opening registration.
+[Manual install](skills/founder-meetup/references/commands.md#manual-install) - [Upgrade from v1](CHANGELOG.md#upgrade-from-v1)
 
-**Find a venue**
+## Where this came from
 
-> Use the founder-meetup skill to help me compare venue options for [event]. Prepare a tracker and draft the first messages. Do not contact anyone.
+At Unicorn Embassy we have run 220+ events in 8 countries since 2023.
+Here are two things we now check.
 
-**Improve registration**
+**[Bangkok](https://unicornembassy.com/en/events/bangkok-2026-12-04)** - We had 274 sign-ups across all platforms.
+We estimate about 160 people came. The planner keeps sign-ups, seats and the door count separate.
 
-> Use the founder-meetup skill to review my current registrations, target and distribution plan. Tell me which assumptions need checking and prepare a plan for the remaining time.
+**[Tbilisi](https://unicornembassy.com/en/events/how-americans-do-business-tbilisi)** - A local team ran the evening.
+Ten teams pitched. Guests could vote for more than one team.
+We keep the public vote separate from each team's private feedback.
 
-**Prepare for event day**
-
-> Use the founder-meetup skill to turn my confirmed program into a run sheet. Include guest arrival, speaker changes, equipment checks and a fallback plan.
-
-**Follow up**
-
-> Use the founder-meetup skill and my event notes to prepare a recap, thank-you messages and a 30-day follow-up plan.
-
-**Explore a new market**
-
-> Use the founder-meetup skill to help me decide whether a founder event would be useful for reaching [audience] in [market]. Start with the conversations and outcomes we need.
-
-## What the agent does and what you decide
-
-The agent can research, plan, draft, calculate and check. The skill tells it to ask you before it contacts anyone, publishes anything, pays, or accepts terms. You choose the format, the venue, the people on stage and the final texts.
-
-These are instructions, not a technical lock. If your agent has access to your email or social accounts, keep its own permission settings on as well.
-
-Keep guest lists, private messages and passwords out of public repositories, including your copy of this one.
-
-## License
-
-MIT. You can use, change and share the kit, also for paid events. See [LICENSE](LICENSE).
+[Read the guide](https://unicornembassy.com/guide) - [Try a fictional event](examples/lakeport/README.md) - [Contribute](CONTRIBUTING.md) - [MIT license](LICENSE)
