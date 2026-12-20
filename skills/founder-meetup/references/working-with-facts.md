@@ -35,4 +35,4 @@ Use ../templates/fact-sheet.csv. Each line has a fact, a value, a source, a date
 
 ## An example
 
-At [Founders Friday Bangkok](https://unicornembassy.com/en/events/bangkok-2026-12-04), a Unicorn Embassy meetup on 4 December 2026, there were 274 registrations and an estimated 160 guests. The first number is a count, the second is an estimate, and dividing one by the other does not give a standard attendance rate.
+At [Founders Friday Bangkok](https://unicornembassy.com/en/events/bangkok-2026-12-04), Unicorn Embassy received 274 registrations across platforms. A registration does not tell you whether someone came. Do not use it to predict how many people will come to another event.

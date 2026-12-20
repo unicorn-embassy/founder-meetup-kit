@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.1.0 - 2026-12-20
+
+- Find out where to promote an event: 327 places in 27 countries, plus worldwide ones, with rules and a link check date.
+- Choose and prepare speakers, compare venues, price a sponsor deal and keep every promise in one list.
+- Run a pitch contest with printed judge cards and a score sheet that works offline.
+- The attendance forecast now counts only confirmed guests. Before, it also counted people without a seat.
+- When the venue, date or time changes, the planner brings back everything you need to check again. It won't report the event as ready while a fact is missing.
+- The planner in Excel opens with the first decisions and works with short deadlines.
+- One checklist for messages replaces the separate letter templates.
+
+### Upgrade from 2.0
+
+Keep a private backup and replace the entire skill. Existing schema 2 files still open. Old task lists stay as saved. To change routes or correct a dinner that previously became public, create a new folder and transfer only current decisions. Review each pitch block: set handover to zero if the next block already covers it. Enter start and end through change. Recheck live evidence and message versions before reuse. Copy only inputs into a fresh workbook. The history now separates applications, confirmations and the waitlist.
+
 ## 2.0.0 - 2026-12-20
 
 - Move the skill to skills/founder-meetup. Add a Claude Code plugin and marketplace.

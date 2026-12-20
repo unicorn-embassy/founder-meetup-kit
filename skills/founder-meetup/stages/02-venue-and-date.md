@@ -94,7 +94,7 @@ Suggest a fallback if possible.
 
 ## Step 4 - Draft the request
 
-Use [venue-request.md](../templates/venue-request.md).
+Use the [message checklist](../templates/messages.md) and [venue agreement](../templates/venue-agreement.md).
 
 Include:
 

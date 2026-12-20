@@ -8,13 +8,14 @@ Who took part:
 | | Plan | Result | Source (count or estimate) |
 |---|---|---|---|
 | Registrations | | | |
-| Guests | | | |
+| Confirmed seats | | | |
+| Guests (optional) | | | |
 | Attendance rate | | | |
 | Costs | | | |
 | Sessions and pitches | | | |
 | First follow-up email sent on day | | | |
 
-Calculate the real attendance rate only if guests were counted.
+Calculate the real attendance rate only for counted arrivals from the same confirmed group.
 
 ## Where registrations came from
 

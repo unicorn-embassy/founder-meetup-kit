@@ -1,51 +1,36 @@
-# Speaker brief: [speaker name]
+# Fill one session
 
-Fill this in with the speaker, then send them the final version.
+Slot ID: ___  Owner: ___  Decision by: ___  Total minutes: ___
+Guests already know: ___  Decision they face: ___  What they can try afterwards: ___
+If we cut this slot, what disappears? ___  Overlap with another session: ___
 
-## The talk
+## Compare work first
 
-- Title, in the speaker's words:
-- The main idea in one line:
-- What the room will take away:
-- Format and length:
-- Time for questions:
+Find the person who made the decision in a launch note, demo or incident review. Ask a past host who could answer hard questions. For a first talk, use a work sample. Watch the middle and questions in a recording. Write the timestamp where an alternative was explained.
 
-## The room
+| Candidate ID | Work and source date | Personal role | Public example | Alternative and tradeoff | Where it fails | What this adds | Conflict or unknown |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+| | | | | | | | |
 
-- Who will be there:
-- What they already know:
-- What they would like to hear about:
+Mark each cell with evidence, a gap or a question. In a five-minute trial, ask for the choice, what else changed and which guest should choose differently. If all you hear is a product tour, ask for one failed attempt. Still no case? Pass. Review fit across the whole program separately. A good repeat belongs on reserve with consent.
 
-Please share your real experience, including what did not work. Please do not sell from the stage. People can talk to you about your product after the talk.
+Decision: talk / interview / hands-on review / reserve / decline.
+Why: ___  Missing check, owner and deadline: ___  Benefit the speaker wants: ___
 
-## The evening
+## Agree before using the name
 
-- Date and venue:
-- Please arrive at:
-- Your slot, local time:
-- Who will meet you:
-- Who introduces you:
+| Item | Speaker confirms | Host provides | Evidence and cutoff |
+|---|---|---|---|
+| Local date, zone, arrival, slot, language, questions and handover | | | |
+| Example, approved title, bio, photo and disclosure of interests | | | |
+| Fee or volunteer terms, travel cap, who books, cancellation costs | | | |
+| Access needs, equipment, rehearsal, deck deadline and backup | | | |
+| Sales limits, allowed link, optional promotion, no guest list | | | |
+| If late or absent: switch to interview, shorten or replace | | | |
 
-## Slides and equipment
+Decide separately for capture, full replay, excerpts, slides, photos, translations and paid reuse. Log channel, term, approval deadline and withdrawal contact in [permissions](permissions.csv). Silence leaves that use on hold. Check third-party material too.
 
-- Send slides by:
-- Format and screen size:
-- Microphone, sound, adapter:
-- Backup copy of the slides:
-
-## Permissions
-
-- Photos can be published: [yes, no, ask me first]
-- The talk can be recorded: [yes, no]
-- The recording can be published: [yes, no, after my approval]
-- Quotes can be used: [yes, after my approval, no]
-
-## For the event page
-
-- Name and role as they should appear:
-- Bio, approved by the speaker:
-- Link:
-
-## If something changes
-
-Write to [name] as early as you can: [agreed contact method].
+Confirmed version and date, both sides: ___  Changes require: ___
+Afterwards: approved files due ___  sent privately ___  receipt ___  expenses closed ___
+Next: [build the talk](talk.md).

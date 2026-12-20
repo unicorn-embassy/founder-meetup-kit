@@ -24,7 +24,7 @@ Use the [channel tracker](distribution-plan.csv). For a small dinner, keep only 
 ## Before the event
 
 - [ ] Write the thank-you message.
-- [ ] Choose the person counting guests.
+- [ ] Set a limit on entry. Attendance measurement is optional.
 - [ ] Give the photographer a list of shots.
 - [ ] Agree on how to record and check sound.
 - [ ] Record what each speaker allows us to publish.
@@ -37,7 +37,7 @@ Use the [channel tracker](distribution-plan.csv). For a small dinner, keep only 
 
 | When | Action | Owner | Ready | Published | Delivered | Evidence |
 |---|---|---|---|---|---|---|
-| Day 0 | Save the guest count and actual program | | | | | |
+| Day 0 | Save the actual program and any optional count | | | | | |
 | Day 0 | Collect feedback sheets and recordings | | | | | |
 | Day 0 | Save one useful moment from the evening | | | | | |
 | Day 0 | Tell guests where to find the material | | | | | |

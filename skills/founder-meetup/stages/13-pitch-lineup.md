@@ -2,7 +2,7 @@
 
 ## Goal
 
-Choose the teams that will pitch, confirm each one and give them something they want to share.
+Choose practice, showcase or contest first. Practice ends with private notes. For a contest use the [scoring rules](../templates/scorecard.md), [printable card](../templates/judge-card.pdf) and [offline score desk](../templates/pitch-desk.html). Agree on conflicts and ties before entries open.
 
 ## When to use this stage
 
@@ -43,7 +43,7 @@ Make a simple card for each team, with approved names and logos. Link the card t
 
 ## Step 6 - Set the order
 
-Put the pitch order, deck links and contact method in the run sheet. Name a timekeeper.
+Put the active order, deck links and contact method in the run sheet. Name a timekeeper. After withdrawal, update --teams and --deck with change. Check the live program, cards, screen pages, timer, poll and judge assignments before clearing stale. Never send an old confirmation.
 
 ## Human approval - Line-up
 
@@ -57,7 +57,7 @@ The organizer chooses the teams after looking at each project. Every confirmatio
 - Every selected team has replied.
 - Teams that declined are not mentioned anywhere.
 - Cards match the facts each team confirmed.
-- The "who is pitching" post is out.
+- Any approved public list matches the current order.
 
 ## Stop conditions
 
@@ -71,9 +71,7 @@ Do not send a confirmation before the organizer has decided.
 
 ## Pitch desk
 
-Brief: "Please arrive at [time]. Send a PDF by [local cutoff]. We use one laptop. You'll have [minutes] plus [shared questions]. Show the customer, problem, product, evidence, how you reach customers and what you'd like to try next. Read the [feedback sheet](../templates/scorecard.md). May we record? May we publish the full pitch or a clip? You can say no."
-
-Print one sheet per confirmed team per judge plus spares. Check conflicts first. Rotate who asks first. Leave missing scores blank. Compare sheets received with sheets due before judges leave. Separate folders by team. Check each handoff privately. For a contest, agree the rules, conflicts and ties before accepting entries.
+Confirm arrival, final PDF cutoff, equipment, speaking and question minutes, recording and separate release choices. Print one sheet per team per judge plus spares. Rotate the first question. Return notes to each team privately. Keep interest in a follow-up separate from scoring.
 
 ## Optional audience choice
 

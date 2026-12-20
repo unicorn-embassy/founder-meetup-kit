@@ -4,6 +4,8 @@
   "city": "Lakeport",
   "timezone": "Europe/Lisbon",
   "format": "meetup",
+  "route": "own",
+  "seats": {"capacity":40,"confirmed":36,"held":4,"offers":0,"checked_at":"2027-03-19T17:00+00:00"},
   "modules": [
     "partners",
     "pitches",
@@ -18,7 +20,9 @@
     "speakers": "Maker",
     "partners": "Bench",
     "teams": "Kite;Reed",
-    "deck": "v1"
+    "deck": "v1",
+    "start": "18:00",
+    "end": "20:00"
   },
   "tasks": {
     "brief": {
@@ -139,7 +143,12 @@
         "date",
         "venue"
       ],
-      "verified": "Practice: March 19, closed"
+      "verified": {
+        "date": "2027-03-19",
+        "proof": "Practice: closed test ticket and alerts off",
+        "by": "Lead",
+        "url": "https://example.org/tickets"
+      }
     }
   },
   "history": [
@@ -229,7 +238,8 @@
         "spares": 2,
         "talk": 3,
         "questions": 4,
-        "switch": 1
+        "switch": 1,
+        "handover": 0
       },
       {
         "name": "Vote and thanks",
@@ -263,5 +273,12 @@
       "delivered": true
     }
   ],
-  "example": "All details are fictional. No messages were sent."
+  "example": "All details are fictional. No messages were sent.",
+  "manual_checks": {
+    "platform": {
+      "by": "Lead",
+      "date": "2027-03-19",
+      "proof": "Practice: checked cutoff and reminders"
+    }
+  }
 }

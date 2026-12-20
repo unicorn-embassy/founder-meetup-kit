@@ -12,15 +12,15 @@ Plan it when registration opens. Use it through the last week.
 
 ## Inputs
 
-- The registration target and current registrations.
+- The seat target and current confirmations.
 - The distribution plan.
 - The final program and pitch line-up.
 - Directions and entry rules.
-- [reminder-email.md](../templates/reminder-email.md).
+- [message checklist](../templates/messages.md).
 
 ## Step 1 - Set the checkpoints
 
-Agree with the organizer when you will compare registrations with the target, and which number means "we need to act".
+Agree with the organizer when you will compare confirmed seats with the target, and which number means "we need to act".
 
 Choose a point to act, for example below half your target at day -7. Check again at day -2.
 
@@ -45,7 +45,7 @@ At each checkpoint, show:
 
 - Current registrations.
 - The target.
-- Expected attendance: current registrations × the estimated attendance rate.
+- Expected attendance: confirmed seats × the estimated show-up rate.
 - Venue capacity.
 
 If the number is low, prepare a short plan: new channels, personal invitations, a partner post or a smaller format. If it is too high, use the waiting list or ask guests to confirm.
@@ -64,7 +64,7 @@ For each email, show the full message, the exact audience and the sending time. 
 - Reminders are approved and scheduled.
 - The second announcement is out.
 - The final program and line-up are with the guests.
-- Registrations were compared with the target at each checkpoint.
+- Confirmations were compared with the target at each checkpoint.
 - If the number was low or too high, the organizer chose what to do.
 
 ## Stop conditions

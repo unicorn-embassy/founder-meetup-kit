@@ -1,68 +1,45 @@
-# [Event] x [Partner]
+# Decide whether to offer a partnership
 
-[City] | [Date or proposed dates] | [Format] | [Language]
+Start from what guests do. Look for a company that serves them here: a local product launch, a hiring team, a recent workshop buyer or a program with an open application window. Log the source and date in the [tracker](partner-tracker.csv).
 
-## The evening
+## Qualify before pricing
 
-We are bringing together [specific audience] to [guest outcome].
+Reject a deal that needs private guest data, control of judging, a hidden sales slot or rights already promised. Check eligibility, local availability and the buying deadline. A question mark calls for one check.
 
-The evening includes [confirmed program].
+| Prospect ID | Guest need and fit | Why now | Prior spend signal | Budget owner and path | Can approve in time? | Useful without buying? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+| | | | | | | |
 
-Event page or private preview: [link]
+Mark 0 for a mismatch, 1 for indirect evidence, 2 for direct evidence, ? for missing. Trial priority: double fit, timing and guest benefit. Compare only complete rows. A score sets call order. It cannot undo a rejection.
 
-## Why we thought of you
+Ask what decision the buyer must make, what they tried, and what result would change that decision. Get a purchasing step, an owner and a date. A friendly reply alone covers no cost.
 
-[What this company is doing in this city.]
+Decision: propose / check ___ by ___ / defer until ___ / decline because ___.
 
-[How that connects to a real need of the people coming.]
+[Offer sponsorship](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=partner&utm_source=github-kit#event-help) or [a venue](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=venue&utm_source=github-kit#event-help) to Unicorn Embassy.
 
-One question your team could help answer: [Specific question]
+## Build two deliverable options
 
-## Who is coming
+Buyer decision ___  guest action ___  takeaway even without a sale ___  proof the buyer accepts ___
+For market entry, separate testing a problem from meeting buyers. A small opt-in review can test a problem. A crowd alone cannot show demand.
 
-- Expected attendance: [estimate and reason for it]
-- Registrations so far: [number, platform, date]
-- Audience: [one or two facts from registration answers]
-- Venue: [confirmed / proposed]
-- Previous event, if relevant: [link]
+| Option | Guest activity | Slot and limit | Our work | Their staff, materials and payment | Proof and deadline | Exclusions |
+|---|---|---|---|---|---|---|
+| Small test | | | | | | |
+| Expanded if ___ | | | | | | |
 
-## What we are asking for
+For a clinic, capacity = parallel desks × whole appointments per desk after reset time. Compare with sign-up limits and available staff. Promise the desks and minutes. Leave conversations, sales and introductions open.
 
-[Specific support: venue, recording, food, funding,
-distribution, expertise or another contribution.]
+## Price from costs
 
-[Amount or scope for this proposal, if relevant.]
-[When the support needs to be confirmed or available.]
+Save a private copy of this **fictional** input as price.json. One currency, whole minor units. Run `meetup floor price.json`.
 
-## What we will deliver
+```json
+{"bills":[[12000,2000],[3000,0]],"work":5000,"reserve":1000,"blocked":0,"margin":3000,
+ "cash":4000,"riskLimit":5000,"days":[["2027-03-01",10000,0],["2027-03-10",3000,22000]]}
+```
 
-| When | What | Where | Due |
-|---|---|---|---|
-| Before | [Announcement] | [Channel] | [Date] |
-| During | [Session or contribution] | [Time and place] | [Date] |
-| After | [Recording, photos or follow-up] | [Channel] | [Date] |
-| Report | [Agreed evidence] | [Recipient] | [Date] |
+Each bill is [cost, confirmed cost removed]. Credit only a bill you would have paid. Split shared costs once across partners. Add work through reporting, the cost of a backup and lost contribution from exclusive rights. This gives the floor (19000). Add a fixed margin for the ask (22000). Compare with the buyer's alternative. If too high, remove work and reprice.
 
-## What we need from your team
-
-- [Approved name, logo and link] by [date].
-- [Speaker, topic and material] by [date].
-- [Approval or other decision] by [date].
-
-## How we will know if it was useful
-
-- Your goal: [partner's own words]
-- What we can measure: [metric and source]
-- What your team can tell us: [question]
-- What we cannot measure: [limits]
-
-We share audience numbers in summary form.
-Guest contact details stay private.
-
-## Next step
-
-[One decision or a short call.]
-
-- Organizer: [name and contact]
-- Partner contact: [name]
-- Decision needed by: [date]
+Cash is separate. Enter every [date, payment due, cleared receipt] including paid labor. Same-day bills come first. Here the peak gap is 9000, over the limit. Move a deposit earlier, reduce exposure or stop. Run again with late receipts and no unconfirmed savings. Keep the calculation private. Transfer only agreed terms to the [deal sheet](deal.md).

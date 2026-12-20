@@ -14,7 +14,7 @@ Last updated: [date] by [name]
 - Group chat:
 - Registration page:
 - Guest target:
-- Registration target:
+- Confirmed seats needed:
 
 Take confirmed values from the fact sheet. Write "open" where there is no answer yet.
 
@@ -25,7 +25,7 @@ Take confirmed values from the fact sheet. Write "open" where there is no answer
 | Organizer and decision maker | | |
 | Host | | |
 | Greeter | | |
-| Guest count | | |
+| Guest count (optional) | | |
 | Photos and video | | |
 | Record keeper | | |
 | Follow-up | | |

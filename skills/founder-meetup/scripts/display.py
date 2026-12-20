@@ -34,7 +34,7 @@ def agenda(mode, rows, today, event):
             return lines + ["  No task is ready. Run status to check replies and dates."]
         return lines + ["OK: All tasks in this list are complete or marked as not needed."]
     if mode == "after" and any(r["id"] == "day" and not r["blocked_by"] for r in rows):
-        lines.append("  First, save the door count and team notes. Mark \"Event night\" done.")
+        lines.append("  First, save the team notes and any optional count. Mark \"Event night\" done.")
     width = max(len(row["title"]) for row in rows)
     group = None
     for row in rows:
@@ -49,7 +49,7 @@ def agenda(mode, rows, today, event):
         finished = row["status"] in FINISHED
         mark = "OK:" if finished else "!" if row["overdue"] or row["waiting"] else "[ ]"
         status = row["status"]
-        if row["blocked_by"]:
+        if row["blocked_by"] and not finished:
             status = "After: " + ", ".join(map(title, row["blocked_by"]))
         due = pretty(row["due"])
         if row["overdue"]:

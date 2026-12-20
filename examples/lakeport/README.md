@@ -4,7 +4,7 @@ All names, places, dates, decisions and figures here are made up. Links in the [
 
 **Idea.** Two founders need a first pilot. Invite 32 local makers to learn one customer question and try it with a neighbor. Free entry. The Loft provides the room and Bench lends a recorder. No spend required. Check two weeks later whether either team tried the question.
 
-**Before.** Ask on the form: "What kind of buyer do you need to meet?" Start with the library calendar, then the maker group. At day -7 we had two teams and only one judge. A second request asked for people who had bought a pilot. Two more judges agreed. One booking list: 36 confirmed, four waiting, 40 guest seats after crew. The remaining seats are held for access needs. At the door, count each guest once.
+**Before.** Ask on the form: "What kind of buyer do you need to meet?" Start with the library calendar, then the maker group. At day -7 we had two teams and only one judge. A second request asked for people who had bought a pilot. Two more judges agreed. One booking list: 36 confirmed, four waiting, 40 guest seats after crew. The remaining seats are held for access needs. This example opts into a door count.
 
 **Move.** The first venue fell through. The lead got written confirmation for Loft on Friday 19 March 2027. The original date stayed as the application deadline. See the move in the history of event.json. Recheck the ticket cutoff, scheduled reminders, map, east entrance, calendar, confirmation and speaker availability. Reuse the approved bio. Before sending a notice, check who already got an automatic update.
 
@@ -21,7 +21,7 @@ A leads locally. B runs slides, C counts at the door, D keeps time. A can cut th
 | 18:30 | 4-7 | Maker: winning a first pilot. Fixed start. Start recorder. |
 | 18:45 | 8 | Stop recording. What made the buyer say yes? |
 | 18:55 | 9 | Three judges. Print six sheets plus two spares. |
-| 19:00 | 10-17 | Kite on 10-13, Reed on 14-17. Three minutes each, four for questions, one change of one minute. |
+| 19:00 | 10-17 | Kite on 10-13, Reed on 14-17. Three minutes each, four for questions, one change of one minute. Handover is zero here: the vote block owns it. |
 | 19:15 | 18 | One paper vote per guest for a project to hear more about. Thank Bench. Collect sheets. |
 | 19:20 | 19 | Ask a founder for their next question. Give a warning at 19:35. |
 | 19:45 | Off | Guests leave. Pack in ten minutes. Hand back by 20:00. |

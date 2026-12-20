@@ -1,99 +1,40 @@
-# Stage 12 - Distribution
+# Stage 12 - Find the people missing from the room
 
-## Goal
+Make one row per needed role. Use confirmed, distinct guests. Allow an unknown role. If roles overlap, do not add the gaps together.
 
-Bring the right people to the registration page through channels that have an owner, a date and a source tag.
+| Role and activity | Needed for this activity | Confirmed | Gap | Where they recently met | Who can ask | Check by |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
-## When to use this stage
+If teams need buyers and only other sellers registered, ask a buyer group to review one real decision. More general posts may fill the last seats with the wrong mix.
 
-Use it before the launch to plan, and every few days until the event to check what is done.
+## Find channels in a new city
 
-## Inputs
+Search for the last two comparable events in the local language and the session language. Trace the host, calendar, venue, communities and newsletter that actually carried each. Check the rules and most recent similar listing. Rank by missing role, permission, time to publish and effort. Drop a slow channel when its next issue is too late.
 
-- The public registration link.
-- The registration target and current registrations.
-- Approved posts, images and messages.
-- Channels that worked before.
-- The personal invitation list from stage 03.
+| Path | Ask for | Check before spending time |
+|---|---|---|
+| Previous guests or referrals | A voluntary introduction to a missing role | Prior consent, reason for this person and one sender. Never scrape attendees. |
+| Speaker, team or venue | One example from the program for their audience | Can they post by a real date? Agree on the link and who replies. |
+| Community, employer or alumni editor | One useful case for their members | Ask the editor to distribute. Keep their list with them. |
+| Local press or newsletter | A local change, evidence and an available source | Issue cutoff and editorial fit. A submission can be declined. |
+| Another event | A host-approved mention or code near the exit | Check side-event rules and whether entry is separate. |
+| Search and listings | One public page per event with city, language, date, entry and venue in text | Match any structured event data to the page. Follow every button through redirects. |
 
-## Step 1 - List every channel
+## Track one placement per row
 
-Use [distribution-plan.csv](../templates/distribution-plan.csv). Consider:
+Copy the [tracker](../templates/distribution-plan.csv) outside the kit. Run `meetup places --city Bangkok`. Check local, national and global routes separately. Add --country for a city outside the list. Language is unknown. Suggested days are our planning margin. Check the site's own timing, fee conditions and date of the last link check. The directory shows candidates only.
 
-- Your own group chat, channel, newsletter and social accounts.
-- Past guests.
-- Speakers, partners and the venue.
-- Event calendars on the topic.
-- Local communities and groups.
-- Free listings and local media.
-- Other meetups you can visit in person.
-- Personal invitations.
+1. **found** - record the audience, owner, unique source tag and next check date. Check permission before asking.
+2. **asked** - add asked_on after an approved request. An editor's yes is still here until the item appears. For your own post, use the handoff date.
+3. **live** - open it as a guest. Save proof and the live date. Confirm the correct time, link, registration and automatic response.
+4. **registrations** - record a measured count for that tag, including zero. Unknown stays live. Keep platform discovery, link tags and guest answers separate. A tag alone says nothing about ad spend.
 
-For each one, write the owner, the sender, the date, the source tag and what it gave last time.
+Use ISO dates. Run `meetup distribution FILE` for current states and checks in date order. Update a row in place. Use closed with a reason for a refusal or missed deadline. After a move, recheck each published URL and ask the owner to replace old copies.
 
-## Step 2 - Set limits
+## What failed?
 
-Agree with the organizer how many posts and messages go out per day and from which account. Read the rules of each community before posting.
-
-Two rules:
-
-- No cold mass messages from a personal account.
-- No series of identical posts.
-
-## Step 3 - Prepare the group chat
-
-If the event has a community chat, check its description, how new people join and what is pinned. Remove old pinned posts. Then publish and pin the new announcement.
-
-## Step 4 - Check the link preview
-
-After every change of the cover or title, share the link with yourself and look at the preview. Some channels keep the old image until it is refreshed.
-
-## Step 5 - Give partners ready material
-
-Send speakers, partners and the venue a short text, an image and their own link. People share more easily when the post is ready.
-
-## Step 6 - Invite people personally
-
-Use [personal-invitation.md](../templates/personal-invitation.md). Start with the person, then explain the event. Give a real reason. If you cannot explain why someone might care, leave them off the list.
-
-## Step 7 - Read the numbers carefully
-
-Every channel gets its own source tag.  Keep an unknown source as unknown.
-
-Compare registrations with the target. If they are behind, look for channels you have not tried before you repeat the same post.
-
-## Step 8 - Make a second pass
-
-Go through the list again. Mark every channel whose date has come: done, not needed with the reason, or waiting.
-
-## Human approval - Posts and messages
-
-For a post, show the account, channel, final text, media, link and time.
-
-For a personal message, show the recipient, the channel and the full text. Approve sends that cannot be undone one recipient at a time.
-
-For an email to past guests, show the message, the exact audience and the time. Write only to people who agreed to hear from the organizer.
-
-## Done when
-
-- Every channel has an owner, a sender, a date and its own source tag.
-- The daily limits are agreed and kept.
-- The organizer has reviewed the plan.
-- The group chat is ready and the announcement is pinned.
-- The link preview shows the current cover and title.
-- Partners, speakers and the venue have material with their own links.
-- Calendars, listings and local organizations were contacted.
-- Every channel whose date has come is marked.
-- A second pass was made.
-
-## Stop conditions
-
-Do not send or publish anything without approval.
-
-Stop posting in a community if its rules or moderators ask you to.
-
-## Output
-
-- The distribution plan with statuses and results.
-- Posts and messages ready for approval.
-- A short comparison of registrations and the target, with the next actions.
+- Many asked, few live: check moderation after the agreed window. Try another editor only if allowed.
+- Live, no visits: test visibility and audience fit. Visits, no registrations: test mobile form, language and entry friction.
+- Last 48 hours: prioritize warm introductions and already live channels. Check [available seats](../templates/registration-calculator.md) before more outreach. When full, ask for cancellations and release one offer at a time.
+- After: compare confirmed guests in the missing role per hour of work. Mark what to repeat and why. Do not claim unique guests from overlapping totals.

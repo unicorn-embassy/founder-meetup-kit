@@ -1,17 +1,20 @@
-# Share one useful change
+# Three ways to help
 
-Start with a field note or a bug report. Tell us where the plan broke, what the person in the room needed and how someone else can check the fix. Use fictional details. Keep guest lists, contact details, judge feedback and private terms out of issues and files.
+1. **Add a place.** Add a public listing route to `data/event-places.csv` at the kit root (inside the skill for a standalone copy). Open the submission rules, confirm who may post and state conditions on free access. Include a date (YYYY-MM-DD). Use UTF-8 and this header:
+   ```csv
+   id,level,posting_rules,site_timing,name,url,country,city,region,type,audience,free_submission,suggested_days_before,who_can_submit,how_to_submit,watch_out_for,link_checked
+   ```
+2. **Share a lesson.** Use the [field note](.github/ISSUE_TEMPLATE/field-note.md). Give the format, the decision that failed, one change and how to check it. Label an untested idea as a trial.
+3. **Translate one tool.** Start with a card or checklist. Keep links, IDs, commands and CSV headers intact. Ask a local organizer to try it. Note the language and original version.
 
-For a change, edit the original under [skills/founder-meetup](skills/founder-meetup/). Keep it usable on its own. Use plain English and Python 3.11+ with the standard library. If you change [task dates](skills/founder-meetup/data/tasks.json), update Today to match. Try one small dinner and one pitch night. Show what changed and how you checked it.
+Use roles and fictional inputs. Keep completed plans, contacts, private numbers, credentials, local paths and saved rounds outside the kit. Submit only work you can share under MIT. Follow [credits](CREDITS.md) for any third-party material.
 
-From the kit root:
+## Check a change
 
 ```sh
 python3 -B -m unittest discover -s tests
 python3 skills/founder-meetup/scripts/meetup.py selftest
-python3 tools/build_release.py
-claude plugin validate . --strict
-claude plugin validate .claude-plugin/plugin.json --strict
+python3 tools/build_release.py --out dist
 ```
 
-The last two checks need Claude Code. To build the kit and skill archives locally, add `--out dist` to the release check. It reads the version from the plugin manifest. Review the contents manually, including workbook metadata and example files. The checks catch common mistakes, not every private detail.
+Run these before you open a pull request. You need Python 3.11 or newer and Node for the scoring test. Check the HTML example manually too. The archive uses an explicit inventory in [the builder](tools/build_release.py). Add intended files there. Inspect changed binary content and metadata before updating its digest. Review the archive list and text by hand: a pattern scan cannot identify every person or confidential figure.

@@ -26,13 +26,13 @@ Give everyone who runs the room a copy with:
 - The order of speakers and pitches, and how to reach them.
 - Links to slides and a local backup.
 - What to do if a speaker is late or missing.
-- Who welcomes guests, counts them, takes photos and keeps time.
+- Who welcomes guests, takes photos and keeps time.
 
 ## Step 2 - Prepare the door
 
 Combine the guest lists from all channels. Decide how guests check in, what happens with people who are not on the list and who decides when the room is full.
 
-Choose how you will count guests: names, a counter or a list.
+Guest counts are optional. Keep entry within the room limit either way.
 
 ## Step 3 - Make the holding slide
 
@@ -48,7 +48,7 @@ Closing: thank the venue and the speakers by name, give the date of the next eve
 
 ## Step 5 - Send the email for the day
 
-Use [reminder-email.md](../templates/reminder-email.md). Include directions, the entrance, the arrival time and a contact.
+Use [message checklist](../templates/messages.md). Include directions, the entrance, the arrival time and a contact.
 
 ## Step 6 - Plan photos and video
 
@@ -65,7 +65,7 @@ The organizer approves the final program, the email to guests and anything shown
 ## Done when
 
 - The person running the room has the run sheet in text.
-- The door has the full guest list and a way to count.
+- The door lead can check entry rights and stop entry at capacity.
 - The holding slide is ready and its codes work.
 - The email for the day was previewed and sent.
 - Screen, sound, microphone and slides were tested in the room.

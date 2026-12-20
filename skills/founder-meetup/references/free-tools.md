@@ -5,7 +5,7 @@ You can start with a document, a spreadsheet, a registration form and a shared f
 | What you need | Tools to try | What to put there |
 |---|---|---|
 | Event brief and program | Google Docs or LibreOffice Writer | The brief, speaker notes and run sheet |
-| Planning and numbers | Google Sheets or LibreOffice Calc | Tasks, venue replies, registration target and actual results |
+| Planning and numbers | Google Sheets or LibreOffice Calc | Tasks, venue replies, seat target and actual results |
 | Registration | Google Forms, Luma or Eventbrite | Guest details and any optional questions |
 | Poster and social images | Canva or Google Slides | Event cover, speaker cards and story images |
 | Shared files | Google Drive or a shared local folder | Logos, approved photos, slides and recordings |

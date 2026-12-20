@@ -1,0 +1,5 @@
+room,session,start,end,seats,booked,crew,cue,backup,proof_owner
+Hall A,First pilots,09:00,09:45,360,360,A1;A2;S1,Close at capacity,Repeat decision,A2
+Hall B,Product test,09:00,09:45,240,240,B1;B2;S2,Check demo,Offline slides,B2
+Hall A,Buyer review,10:00,10:45,360,340,A1;A2;S2,Switch mic,Host interview,A2
+Hall B,Clinic,10:00,10:45,240,200,B1;B2;S1,Check cases,Practice cases,B2

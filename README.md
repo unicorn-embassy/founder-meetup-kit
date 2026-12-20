@@ -1,76 +1,82 @@
 # Founder Meetup Kit
 
-Running your first founder meetup or pitch night?
-Enter the date to see what to do today and whose reply you need.
-Make a timed plan for the host and keep track of what you promised guests.
+A free kit for organizing a founder meetup, a pitch night or a small conference. Inside: an Excel planner, templates you can print or edit, and a skill for Claude Code and Codex. You don't need to code.
 
-| [**Download the Excel planner**](https://github.com/unicorn-embassy/founder-meetup-kit/raw/refs/heads/main/downloads/event-planner.xlsx) | [**Install for your AI agent**](#install) |
-| --- | --- |
+Made by [Unicorn Embassy](https://unicornembassy.com) after 220+ startup events in 8 countries. We put our [first Bangkok meetup](https://unicornembassy.com/en/events/bangkok-2026-12-04) together in 17 days. 274 people signed up, and we spent $0 on ads.
 
-Try a move: the venue cancels a week before the meetup.
-Find the old address in two drafts and see what to tell guests.
+![The Today tab of the planner: tasks, owners, due dates and how many seats are still free to offer.](docs/cover.png)
 
-From the kit folder, with Python 3.11 or later:
+## Start with the planner
 
-```sh
-python3 skills/founder-meetup/scripts/meetup.py demo
-```
+[Download the Excel planner](https://github.com/unicorn-embassy/founder-meetup-kit/raw/main/downloads/event-planner.xlsx). The download starts right away, no account needed.
 
-![Today's tasks, the host's notes and the evening plan](docs/cover.png)
+1. Open the **Today** tab and enter your event date and the day you start planning.
+2. Choose a format: Dinner, Meetup, or Full if you also have talks, pitches, partners or a recording.
+3. Enter how many guests the room can hold and how many you've already accepted. Add seats set aside and seats offered to people who haven't replied yet. Enter 0 for none.
 
-## I want to...
+You'll see what to do first, by when, and how many places you can still offer. Change the names in the Owner column to the people on your team.
 
-- [Plan my first meetup](https://unicornembassy.com/en/templates/meetup-planning-checklist) - [write a short brief](skills/founder-meetup/templates/event-brief.md)
-- [Work out how many sign-ups I need](https://unicornembassy.com/en/tools/event-attendance-calculator)
-- [Ask a venue for a room](https://unicornembassy.com/en/templates/venue-request-email)
-- [Plan the evening](https://unicornembassy.com/en/templates/run-of-show) - [get the host script](skills/founder-meetup/templates/host-script.md)
-- [Change the venue](skills/founder-meetup/references/commands.md#change-the-venue) - [check every place guests might see the old address](skills/founder-meetup/templates/backup-plan.md#if-the-date-or-venue-changes)
-- [Write a partner report](skills/founder-meetup/templates/partner-report.md)
-- [Print judge sheets](skills/founder-meetup/templates/scorecard.md) - one per team per judge
+Using Claude Code or Codex? [Install the skill instead](#for-claude-code-and-codex).
 
-**Using Excel?** Save a private copy of the [workbook](downloads/event-planner.xlsx).
-On **Today**, enter your date and choose Dinner, Meetup or Full.
-Filter **Action** for Today and Overdue. Mark tasks you can skip as Not needed.
+## Or take one file
 
-![A venue cancels. Find the old map, fix the drafts and check them again.](docs/demo.gif)
+Each of these works on its own.
 
-## Install
+| Start with your job | Take this |
+|---|---|
+| Agree on what the event is for | [One-page brief](skills/founder-meetup/templates/event-brief.md) and [formats: dinner, meetup, talk, conference](skills/founder-meetup/references/event-formats.md) |
+| Find a room | [Compare venues and agree on terms](skills/founder-meetup/templates/venue-agreement.md), including what you pay if few guests come |
+| Choose a speaker | [Check what they can teach](skills/founder-meetup/templates/speaker-brief.md) and [rehearse the talk](skills/founder-meetup/templates/talk.md) |
+| Work with a sponsor | [Work out what to charge](skills/founder-meetup/templates/partner-proposal.md), [agree on terms](skills/founder-meetup/templates/deal.md) and [report the results](skills/founder-meetup/templates/partner-report.md) |
+| Bring people in | [327 places to promote an event](data/event-places.csv) in 27 countries, and [how to choose among them](skills/founder-meetup/stages/12-distribution.md) |
+| Decide how many sign-ups to accept | [Registration calculator](skills/founder-meetup/templates/registration-calculator.md) |
+| Run a pitch contest | [Judge cards to print](skills/founder-meetup/templates/judge-card.pdf), [rules](skills/founder-meetup/templates/scorecard.md) and a [score sheet that works offline](skills/founder-meetup/templates/pitch-desk.html) |
+| Let a local team run the evening without you | [Host notes](skills/founder-meetup/templates/host-script.md), [handover](skills/founder-meetup/templates/handover.md) and [backup plan](skills/founder-meetup/templates/backup-plan.md) |
 
-Choose one option. For Codex or Claude Code, run the [Skills CLI](https://skills.sh/docs/cli) in your project:
+**Why a calculator for sign-ups?** Say you have 40 places and 67 people sign up. You accept 40 of them and put 27 on a waiting list. If six in ten of the accepted people come, you'll have about 24 guests and 16 empty chairs. The calculator shows how many people to accept and when a larger room is safer.
+
+## For a team of volunteers
+
+One person keeps the planner. Upload it to your shared drive and agree who updates it. Before the event, print the notes each person needs: [host](skills/founder-meetup/templates/host-script.md), [local lead](skills/founder-meetup/templates/handover.md), [backup plan](skills/founder-meetup/templates/backup-plan.md).
+
+[Lakeport](examples/lakeport/README.md) is a finished practice event with made-up names. You can see how the team split the work, how they moved to another venue and what they still owed people after the event.
+
+The files are in English. You can translate and change them for your city.
+
+## For Claude Code and Codex
+
+Run this in an empty folder where you want to keep the event:
 
 ```sh
 npx skills add unicorn-embassy/founder-meetup-kit
 ```
 
-Or install the [Claude Code plugin](https://code.claude.com/docs/en/plugins/install#add-and-install-from-your-shell) with Claude Code 2.1.292 or later:
+Then ask: "Use founder-meetup. We're running a 40-seat meetup in ten days. What should we decide today?"
+
+The skill keeps the plan in a local folder. You tell it when a venue or a speaker replies, and it shows what is due and what is still open. It can't send, book or publish anything.
+
+### Try a venue change
+
+A made-up venue cancels a week before the event. The demo finds three places in the sample files that still show the old address and writes an update for guests. You need Python 3.11 or newer and no packages.
 
 ```sh
-claude plugin install meetup-kit --marketplace unicorn-embassy/founder-meetup-kit
+git clone https://github.com/unicorn-embassy/founder-meetup-kit
+cd founder-meetup-kit
+python3 skills/founder-meetup/scripts/meetup.py demo
 ```
 
-Start a new session. For the plugin, type `/meetup-kit:founder-meetup`.
-Try this request:
+- The skill's main file is about 4.5 KB. It opens other files only when a task needs them.
+- The planner is plain Python with no packages, no account and no network calls.
+- Without npx: [download the skill](https://github.com/unicorn-embassy/founder-meetup-kit/releases/download/v2.1.0/founder-meetup-skill-v2.1.0.zip) and unzip it into `.claude/skills/` or `.agents/skills/`. To check it, run `python3 founder-meetup/scripts/meetup.py selftest` from that folder. If you copy it by hand, keep [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md) with it.
+- [All commands](skills/founder-meetup/references/commands.md) and [two longer practice runs](examples/practice-runs.md): 40 guests in ten days, 600 guests in four months.
+- Excel and the skill don't sync. Pick one of them for each event.
 
-> Use founder-meetup. I want 30 founders in Lisbon to meet their first customers.
-> We have three weeks and no room yet. What should I do today?
-> Keep all messages as drafts.
+## What we tested and what we didn't
 
-**Working offline?** [Start a local event](skills/founder-meetup/references/commands.md) with Python 3.11 or later.
-The scripts use local files. They cannot send messages or publish pages.
-Keep each event outside the kit. The planner and Excel do not sync.
+The process comes from our own meetups and from [public guides and standards](CREDITS.md). The default deadlines and show-up rates are starting points, not rules. Try them on your event and [tell us where they fail](CONTRIBUTING.md).
 
-[Manual install](skills/founder-meetup/references/commands.md#manual-install) - [Upgrade from v1](CHANGELOG.md#upgrade-from-v1)
+Did something go wrong at your event that the kit didn't catch? [Describe it](https://github.com/unicorn-embassy/founder-meetup-kit/issues/new/choose) with made-up names. Developers can add it as a test. [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)
 
-## Where this came from
+## Need a hand?
 
-At Unicorn Embassy we have run 220+ events in 8 countries since 2023.
-Here are two things we now check.
-
-**[Bangkok](https://unicornembassy.com/en/events/bangkok-2026-12-04)** - We had 274 sign-ups across all platforms.
-We estimate about 160 people came. The planner keeps sign-ups, seats and the door count separate.
-
-**[Tbilisi](https://unicornembassy.com/en/events/how-americans-do-business-tbilisi)** - A local team ran the evening.
-Ten teams pitched. Guests could vote for more than one team.
-We keep the public vote separate from each team's private feedback.
-
-[Read the guide](https://unicornembassy.com/guide) - [Try a fictional event](examples/lakeport/README.md) - [Contribute](CONTRIBUTING.md) - [MIT license](LICENSE)
+The [full guide](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?utm_source=github-kit) explains the decisions behind these files. If you want someone to check your plan, co-host an event, offer a venue or run meetups in your city, [write to Yan](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?utm_source=github-kit#event-help). Yan runs Unicorn Embassy and answers personally.

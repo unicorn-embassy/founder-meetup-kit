@@ -17,9 +17,9 @@ Use it when the follow-up is mostly done, while people still remember the detail
 
 ## Step 1 - Compare the plan with the result
 
-Use [retro.md](../templates/retro.md). Compare the guest target and the real number, registrations and the target, costs and the budget, sources, and what guests said they got from the evening.
+Use [retro.md](../templates/retro.md). Compare the guest target and any observed attendance, confirmations and seats needed, costs and the budget, sources, and what guests said they got from the evening.
 
-Label estimates. Calculate the real attendance rate only if guests were counted.
+Label estimates. Calculate the real attendance rate only for counted arrivals from the same confirmed group.
 
 ## Step 2 - List what had to be done again
 

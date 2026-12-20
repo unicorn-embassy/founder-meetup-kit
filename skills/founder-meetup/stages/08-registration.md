@@ -15,7 +15,7 @@ Use it when the title, date, time and copy are ready. It also helps when an exis
 - The approved event page text and image.
 - The fact sheet.
 - Confirmed venue capacity.
-- The registration target from stage 01.
+- The seat target from stage 01.
 - The registration tool. Luma, Eventbrite and Google Forms are examples. See [free-tools.md](../references/free-tools.md).
 
 ## Step 1 - Create a private draft
@@ -33,9 +33,9 @@ Tell guests how their details will be used. Check the rules on personal data in 
 
 ## Step 3 - Set capacity and the waiting list
 
-The registration target is a planning number. It does not change how many people the room can hold.
+The seat target is a planning number. It does not change how many people the room can hold.
 
-Decide with the organizer what happens when registrations pass the capacity: a waiting list, approval of each guest or a confirmation step before the event.
+Set one shared limit before opening. Test the last seat, the first waitlist message, an expired offer and a cancellation. Repeat through each listing. Check the final event ID after every redirect.
 
 ## Step 4 - Write the automatic emails
 
@@ -52,6 +52,8 @@ If a co-host needs access, agree what they can change. Co-hosts edit pages too, 
 ## Step 6 - Test as a guest
 
 Open the page without logging in, on a phone and on a computer. Get approval for creating and removing a test entry and for the emails it may trigger. Register with a test address. Check the form, the confirmation email, the calendar entry, the map link and every other link. Then remove the test registration.
+
+Log each entry path as an external material with entry set to true, uses and dated proof of the final destination and automatic response. See [manual checks](../references/commands.md#manual-checks-and-closure). Run `meetup check FOLDER --launch --json`. Resolve every issue before requesting approval. The tool reads your evidence. It cannot discover unlisted paths.
 
 ## Step 7 - Compare the page with the fact sheet
 

@@ -1,4 +1,21 @@
-# Other event formats
+# Choose your route
+
+Who owns the event? Pass one --route to new or adopt. Use --access private for a closed room, including one with a sponsor. Dinner defaults to private. Only add modules for work you own.
+
+| Route | Use it when | First decision | Proof at the end |
+|---|---|---|---|
+| own (default) | You book the room | Minimum program and last safe switch date | Guest result and delivered files |
+| cohost | Two organizers share a launch | One registration owner, costs, approval rights and backup | Joint report against the same list |
+| external | You support someone else's event | Check the host, brand rights and exact exchange | Agreed placements and opt-in responses |
+| speaker | You have one slot | [Audience, slot and fallback](../templates/talk.md) | Approved material delivered to host |
+| conference | Multiple rooms, suppliers or binding costs | [Loss limit and room grid](conference.md) | Supplier settlement, track results and open refunds |
+| remote | You prepare, a local lead runs it | Decision limits and offline acceptance | [Handover](../templates/handover.md) from site |
+
+Use --remote with any other route for the same local handoff. Rehearse a lost connection. The local lead must find the latest slide version, replace a late speaker and stop entry at capacity without calling for instructions. Define what requires a pause and who authorizes restart.
+
+[Run a local Unicorn Embassy meetup](https://unicornembassy.com/en/insights/how-to-run-founder-meetup?need=city-lead&utm_source=github-kit#event-help).
+
+Proceed only if the minimum still gives a guest the promised result. Drop optional recording or pitches first. For a last-minute event use confirmed relationships and one tested entry path.
 
 Keep the brief, confirmed facts, venue checks, approvals, guest communication and follow-up. Change the parts that depend on what people are coming to do.
 

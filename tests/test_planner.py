@@ -61,7 +61,7 @@ class Offline(unittest.TestCase):
         self.assertEqual(note.read_text(), "Already here")
 
     def test_dependencies_and_wait(self):
-        self.create("--date","2027-03-12","--venue","Mill")
+        self.create("--date","2027-03-12","--venue","Mill","--kickoff","2027-02-01")
         self.cli("done","event","room","--note","premature",status=2)
         self.cli("done","event","brief","--note","file")
         self.cli("wait","event","room","--note","hours","--approval")
@@ -91,7 +91,7 @@ class Offline(unittest.TestCase):
     def test_registration(self):
         args = ("--target","80","--current","110","--capacity","100")
         result = self.cli("registrations",*args,"--rates","40,50,60")
-        self.assertRegex(result, r"60% +134 +24 +66")
+        self.assertIn("unknown",result)
         self.assertIn("waitlist",result)
         self.cli("registrations",*args,"--rates","0,50,60",status=2)
         self.cli("registrations",*args,"--rates","40,50,60","--confirmed","101",status=1)
@@ -114,7 +114,7 @@ class Offline(unittest.TestCase):
         self.create("--date","2027-03-19","--venue","Loft")
         d = json.loads(self.file.read_text())
         msg = dict(file="a.txt",uses=["date"],recipient="A",time="12:00",sender="host",
-                   channel="mail",context="No prior offer",decision="pending",attachments=["one.pdf"])
+                   channel="mail",context="No prior offer",promises_seat=False,decision="pending",attachments=["one.pdf"])
         d["materials"]={"draft":msg, "film":dict(file="one.pdf",includes=["A","B"],uses=[])}
         d["permissions"]={"A":{"film":"yes"},"B":{"film":"no"}}
         file = self.file.parent/"one.pdf"
@@ -123,15 +123,32 @@ class Offline(unittest.TestCase):
         self.save(d)
         cmd = ("review-message","event","draft","--recipient")
         self.assertIn("no decision",self.cli(*cmd,"A",status=1))
+        import hashlib
+        d["manual_checks"]={"one.pdf":dict(date="2027-03-01", by="tech", proof="Reviewed",
+            version=hashlib.sha256(file.read_bytes()).hexdigest())}
         msg["decision"]="yes"
+        self.save(d)
+        msg["approved"]=self.payload(*cmd,"A",status=1)["version"]
+        self.save(d)
+        self.assertIn("no release for B",self.cli(*cmd,"A",status=1))
+        self.assertIn("no release for B",self.cli("check","event",status=1))
+        for who in ("A","B"):
+            d["permissions"][who]["film"]=dict(decision="yes",version=d["manual_checks"]["one.pdf"]["version"])
         self.save(d)
         msg["approved"]=self.payload(*cmd,"A",status=1)["version"]
         self.save(d)
         self.assertIn("OK:",self.cli(*cmd,"A"))
         self.assertIn("wrong recipient",self.cli(*cmd,"B",status=1))
-        self.assertIn("no release for B",self.cli("check","event",status=1))
         file.write_bytes(b"changed")
         self.assertIn("expired",self.cli(*cmd,"A",status=1))
+        d["manual_checks"]["one.pdf"]["version"]=hashlib.sha256(file.read_bytes()).hexdigest()
+        self.save(d)
+        msg["approved"]=self.payload(*cmd,"A",status=1)["version"]
+        self.save(d)
+        self.assertIn("no release",self.cli(*cmd,"A",status=1))
+        del d["materials"]["film"]
+        self.save(d)
+        self.assertIn("register",self.cli(*cmd,"A",status=1))
 
     def test_closure(self):
         shutil.copytree(ROOT/"examples/lakeport",self.file.parent)

@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/founder-meetup"
@@ -13,33 +13,140 @@ PLUGIN = ROOT / ".claude-plugin/plugin.json"
 VERSION = json.loads(PLUGIN.read_text())["version"]
 
 
+# Explicit inventory. New files never become public just by being in a folder.
+PUBLIC = {
+    "": "README.md CHANGELOG.md CONTRIBUTING.md CREDITS.md ROADMAP.md LICENSE .gitignore",
+    "tools": "build_release.py",
+    "tests": "test_planner.py test_workflows.py test_release.py test_release_flows.py run_sheet.mjs",
+    "docs": "cover.png",
+    "downloads": "event-planner.xlsx",
+    "examples": "tracks.csv practice-runs.md",
+    "examples/lakeport": "README.md event.json invitation.md",
+    ".claude-plugin": "plugin.json marketplace.json",
+    ".github/ISSUE_TEMPLATE": "bug.md field-note.md",
+}
+SKILL_FILES = {
+    "": "SKILL.md",
+    "data": "tasks.json",
+    "scripts": "desk.py display.py meetup.py move.py plan.py review.py show.py",
+    "checklists": "after-event.md before-publishing.md event-checklist.csv event-day.md",
+    "references": "commands.md conference.md event-formats.md event-sizes.md free-tools.md working-with-facts.md",
+    "stages": """01-brief-and-format.md 02-venue-and-date.md 03-speakers-and-partners.md 04-fact-sheet.md
+        05-title.md 06-poster.md 07-event-copy.md 08-registration.md 09-approvals.md 10-website.md
+        11-event-listings.md 12-distribution.md 13-pitch-lineup.md 14-reminders.md 15-event-day.md
+        16-follow-up.md 17-retro.md""",
+    "templates": """approval-log.csv backup-plan.md budget.csv campaign.md deal.md distribution-plan.csv
+        event-brief.md event-page.md event-plan.md fact-sheet.csv follow-up-calendar.csv handover.md
+        host-script.md judge-card.pdf messages.md partner-proposal.md partner-report.md partner-tracker.csv
+        permissions.csv pitch-desk.html pitch-lineup.csv promises.csv registration-calculator.md
+        registrations.csv retro.md roles.md run-sheet.csv scorecard.md screen-plan.csv speaker-brief.md
+        talk.md tech-check.md tracks.csv venue-agreement.md venue-tracker.csv""",
+}
+REVIEWED = {
+    "cover.png": "47ee050385b2d699c028f05975150e50800f651b4c372e953b37fab2ae3e3b1c",
+    "judge-card.pdf": "4adfe8773c9d3bdca143e79a3bfdaef549d0872ddcc15af275b95d0cbc27d80c",
+    "event-planner.xlsx": "548e0cd759d8dccf9e0b8637c17cbb15c675c702994591d0849f16f999e80dc9",
+}
+PLACE_HEADER = "id,level,posting_rules,site_timing,name,url,country,city,region,type,audience,free_submission,suggested_days_before,who_can_submit,how_to_submit,watch_out_for,link_checked"
+
+
 def inventory():
-    paths = [ROOT / p for p in ("README.md","CHANGELOG.md","CONTRIBUTING.md","LICENSE",
-             ".gitignore","downloads/event-planner.xlsx","tools/build_release.py",
-             "examples/lakeport/README.md","examples/lakeport/event.json","examples/lakeport/invitation.md",
-             ".claude-plugin/marketplace.json")] + [PLUGIN]
-    for p in ("docs/cover.png","docs/demo.gif"):
-        if (ROOT/p).exists():
-            paths.append(ROOT/p)
-    for d in (SKILL, ROOT/"tests",ROOT/".github/ISSUE_TEMPLATE"):
-        paths.extend(p for p in d.rglob("*") if p.suffix in (".md",".json",".csv",".py",".yaml"))
+    paths = [base/folder/name for base,group in ((ROOT,PUBLIC),(SKILL,SKILL_FILES))
+             for folder,names in group.items() for name in names.split()]
+    directories = [p for p in (ROOT/"data/event-places.csv", SKILL/"data/event-places.csv")
+                   if p.exists() or p.is_symlink()]
+    if len(directories) != 1:
+        raise ValueError("Keep only one copy of event-places.csv.")
+    paths.extend(directories)
     return sorted(paths)
+
+
+PRIVATE = re.compile(
+    r"[\u2010-\u2015\u2212]|/(?:Users|home|private|var|tmp|Volumes)/[\w.-]+|[A-Za-z]:\\Users\\|~/\."
+    r"|[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|(?:\+\d[\d ()-]{8,}\d)"
+    r"|(?:AKIA|ASIA)[A-Z0-9]{16}|(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-|AIza)[\w-]{15,}"
+    r"|-----BEGIN [A-Z ]*PRIVATE KEY|https?://[^/\s]+:[^/\s]+@"
+    r"|(?i:\b(?:api[_-]?key|access[_-]?token|password|secret|token|private[_-]?key)[\"']?\s*[:=]\s*[\"']?[^\s\"']{6,}|bearer\s+\S{10,})"
+    r"|(?i:\b(?:internal|confidential|sponsor paid|sponsor fee|invoice total|bank account)\b[\s:=#-]*\d)"
+    r"|(?:USD|EUR|THB|GEL|(?<![\w$])[$€£])\s*\d{2,}|\b5{3}\b"
+    r"|(?i:\b(?:name|contact|speaker|judge|author|owner)\s*:\s*)(?-i:[A-Z][a-z]+ [A-Z][a-z]+)\b"
+    r"|[\u0400-\u042f][\u0430-\u044f]+ [\u0400-\u042f][\u0430-\u044f]+"
+)
+
+
+# Review new title-case word pairs in prose, including unlabelled full names.
+REVIEWED_PAIRS = set("""Add Today|Claude Code|Filter Action|Founder Meetup|Founders Friday|Google Docs|Google Drive|Google Forms|Google Search|Google Sheets|Google Slides|Mill Hall|Thank Bench|The Loft|The Today|For Claude|Using Claude|Unicorn Embassy|Use Python|Use Tab""".split("|"))
+
+
+def scan_text(body, path):
+    if Path(path).suffix in (".md",".html",".json") or Path(path).name == "LICENSE":
+        pairs = set(re.findall(r"\b[A-Z][a-z]{2,} [A-Z][a-z]{2,}\b",body))
+        if pairs - REVIEWED_PAIRS:
+            raise ValueError(f"Review possible personal name in {path}")
+    if PRIVATE.search(body):
+        raise ValueError(f"Check punctuation or private data in {path}")
+
+
+def check_binary(p):
+    if p.suffix == ".xlsx":
+        import xml.etree.ElementTree as ET
+        with ZipFile(p) as book:
+            for name in book.namelist():
+                if not name.endswith((".xml",".rels")):
+                    raise ValueError("Unexpected workbook part")
+                xml = ET.fromstring(book.read(name))
+                for element in xml.iter():
+                    for value in [element.text, *element.attrib.values()]:
+                        if value:
+                            if element.tag.endswith("}definedName"):
+                                value = re.sub(r"\$([0-9]+)", r"\1", value)
+                            scan_text(value, p)
+    if hashlib.sha256(p.read_bytes()).hexdigest() != REVIEWED.get(p.name):
+        raise ValueError(f"Review changed binary and its metadata before release: {p.name}")
+
+
+# Exact public titles and destinations only. Scan every other cell as usual.
+PUBLIC_CALENDARS = {
+    ("Добрая" " Афиша" " Тбилиси","https://t.me/charityeventstbilisi"),
+    ("Бизнес" " Армения","https://t.me/business_armenia"),
+    ("Батуми" " Нетворкинг","https://t.me/batuminetworking"),
+    ("Бизнес" " Клуб" " Батуми","https://t.me/businessclubbatumi"),
+    ("Беспечный" " Ереван" " Анонсы","https://t.me/easygoing_yerevan"),
+}
 
 
 def verify(paths):
     count = 0
     for p in paths:
-        if p.is_symlink() or ROOT not in p.resolve().parents or not p.is_file():
+        if p.is_symlink() or p.resolve() != p or ROOT not in p.resolve().parents or not p.is_file():
             raise ValueError(f"Unexpected path: {p}")
-        if p.suffix in (".png",".gif",".xlsx"):
+        if p.suffix in (".png",".gif",".xlsx",".pdf"):
+            check_binary(p)
             continue
-        body = p.read_text(encoding="utf-8")
-        if re.search(r"[\u2010-\u2015\u2212]|/(?:Users|home)/[\w.-]+/|[\w.+-]+@[\w.-]+\.[a-z]{2,}",body):
-            raise ValueError(f"Check punctuation or private data in {p}")
+        body = p.read_text(encoding="utf-8-sig")
+        if p.name != "event-places.csv":
+            scan_text(body,p)
         if p.suffix == ".json":
             json.loads(body)
         if p.suffix == ".csv":
             rows = list(csv.reader(body.splitlines(), strict=True))
+            if p.name == "event-places.csv":
+                if not rows or rows[0] != PLACE_HEADER.split(","):
+                    raise ValueError("Check event-places.csv header")
+                ids = set()
+                if len(rows) < 2:
+                    raise ValueError("Empty directory")
+                for row in rows[1:]:
+                    if len(row) != len(rows[0]) or not row[0] or row[0] in ids:
+                        raise ValueError("Check directory columns and unique IDs")
+                    ids.add(row[0])
+                    for col, value in enumerate(row):
+                        if col == 4 and (value, row[5]) in PUBLIC_CALENDARS:
+                            continue
+                        scan_text(value, p)
+                    if not row[5].startswith(("https://","http://")) or any(
+                            cell.lstrip().startswith(("=","+","-","@")) for cell in row):
+                        raise ValueError("Check directory URL and remove formula-like values")
             for n,row in enumerate(rows,1):
                 if len(row)!=len(rows[0]):
                     raise ValueError(f"{p}:{n} - check CSV columns")
@@ -47,7 +154,10 @@ def verify(paths):
             continue
         body = re.sub(r"<!--.*?-->|" + chr(96)*3 + r".*?" + chr(96)*3, "", body, flags=re.S)
         links = re.findall(r"\]\(([^)\s]+)\)", body)
-        links += re.findall(r"(?<![\w/(])((?:\.\./)?(?:templates|references|checklists|stages|scripts|data)/[\w.-]+\.(?:md|csv|py|json))\b",body)
+        if p == ROOT / "README.md":
+            links.append("#try-a-venue-change")  # Linked from the guide.
+        prose = body.replace('`data/event-places.csv`','')
+        links += re.findall(r"(?<![\w/(])((?:\.\./)?(?:templates|references|checklists|stages|scripts|data)/[\w.-]+\.(?:md|csv|py|json))\b",prose)
         for link in links:
             if link.startswith(("http://","https://")):
                 continue
@@ -71,16 +181,25 @@ def build(paths, dest):
         with ZipFile(path,"w",ZIP_DEFLATED) as archive:
             for p in paths:
                 if kind=="kit":
-                    archive.write(p, "founder-meetup-kit/"+p.relative_to(ROOT).as_posix())
+                    name = "founder-meetup-kit/"+p.relative_to(ROOT).as_posix()
                 elif SKILL in p.parents:
-                    archive.write(p, "founder-meetup/"+p.relative_to(SKILL).as_posix())
-                elif p.name=="LICENSE":
-                    archive.write(p,"founder-meetup/LICENSE")
+                    name = "founder-meetup/"+p.relative_to(SKILL).as_posix()
+                elif p.relative_to(ROOT).as_posix() in ("data/event-places.csv", "downloads/event-planner.xlsx",
+                                                       "LICENSE", "CREDITS.md"):
+                    name = "founder-meetup/"+p.relative_to(ROOT).as_posix()
+                else:
+                    continue
+                # A fresh checkout should reproduce the release regardless of file dates.
+                entry = ZipInfo(name)
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                archive.writestr(entry, p.read_bytes(), compress_type=ZIP_DEFLATED)
         with ZipFile(path) as archive:
             if archive.testzip():
                 raise ValueError(f"Bad archive: {path}")
         sums.append(hashlib.sha256(path.read_bytes()).hexdigest()+"  "+path.name)
     book=ROOT/"downloads/event-planner.xlsx"
+    (dest/book.name).write_bytes(book.read_bytes())
     sums.append(hashlib.sha256(book.read_bytes()).hexdigest()+"  "+book.name)
     (dest/"SHA256SUMS").write_text("\n".join(sums)+"\n")
     print("\n".join(sums))

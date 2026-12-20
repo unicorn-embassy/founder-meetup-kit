@@ -20,11 +20,20 @@ Costs: We will cover [costs] through [our budget, partners, tickets or another s
 | Format and date | | |
 | Costs | | |
 
+## First evening
+
+- Minimum program: What can we still deliver if the main speaker cancels?
+- Seats to offer: guest limit after crew ___ less confirmed ___, held ___ and live offers ___. Stop if the result is zero or less.
+- Main room and backup: ___
+- Latest safe switch: ___ local time. Use the earlier of the backup hold expiry and the last time we can still reach guests before they travel.
+- Decision owner: ___
+- Next check: ___ local time. What proof must arrive by then? ___
+
 ## Numbers
 
 - Guest target: [number]
-- Estimated attendance rate: [percent, chosen by the organizer]
-- Registration target: [guest target ÷ attendance rate, rounded up]
+- Estimated show-up rate among confirmed guests: [percent, chosen by the organizer]
+- Confirmed seats needed: [guest target ÷ attendance rate, rounded up]
 
 ## People
 

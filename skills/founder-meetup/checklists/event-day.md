@@ -17,7 +17,7 @@
 - [ ] Codes on the holding slide can be scanned from a seat.
 - [ ] The entrance is easy to find, and signs are up if you need them.
 - [ ] The greeter knows what to do with guests who are not on the list.
-- [ ] The person counting guests knows how to count and when to stop letting people in.
+- [ ] The door lead knows when to stop entry and how to handle a disputed seat.
 - [ ] The photographer knows what to shoot and who does not want to be recorded.
 - [ ] You know the emergency exits and the venue's contact on site.
 
@@ -33,6 +33,6 @@
 
 - [ ] The host thanks the venue and the speakers by name.
 - [ ] Guests know the next step and where to write.
-- [ ] The final guest count is written down, with the way it was counted.
+- [ ] Optional: record attendance and method if measured.
 - [ ] Photos and recordings have a backup copy.
 - [ ] The room is left the way you agreed with the venue.

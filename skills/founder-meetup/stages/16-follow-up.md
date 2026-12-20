@@ -2,17 +2,16 @@
 
 ## Goal
 
-Turn one evening into materials, introductions and the next conversation. Plan it before the event.
+Turn one evening into materials, introductions and the next conversation. Plan it before launch.
 
 ## When to use this stage
 
-Prepare the calendar and the thank-you email before the event. Use the rest from the same night until day 30.
+Prepare the calendar and the thank-you email before launch. Use the rest from the same night until day 30.
 
- The calendar had not been written in advance.
 
 ## Inputs
 
-- The door count and guest lists.
+- Guest lists and any optional count.
 - Photos, recordings and slides, with the agreed permissions.
 - Names of speakers and pitching teams.
 - Notes from the evening.
@@ -20,27 +19,29 @@ Prepare the calendar and the thank-you email before the event. Use the rest from
 
 ## Step 1 - Fill in the calendar
 
-Use [follow-up-calendar.csv](../templates/follow-up-calendar.csv). Put a name next to every task before the event.
+Use [follow-up-calendar.csv](../templates/follow-up-calendar.csv). Put a name next to every task before launch.
 
 ## Step 2 - Save the evening the same night
 
 Put in one folder:
 
 - Photos with people in them.
-- The number of guests and how it was counted.
+- If measured, attendance and method. Otherwise leave it unknown.
 - The names of speakers and the teams that pitched.
 - A few quotes from the stage, checked against a recording or with the speaker.
 - Recordings, with a backup.
 
 ## Step 3 - Thank people
 
-Use [follow-up-email.md](../templates/follow-up-email.md). Write to guests, speakers, pitching teams, partners and the venue. Give speakers and teams a photo, a short text and a link they can post.
+Use [message checklist](../templates/messages.md). Write to guests, speakers, pitching teams, partners and the venue. Give speakers and teams a photo, a short text and a link they can post.
 
 If a recording or photo is not ready, send what you have and say what is still coming. Do not wait for the whole collection.
 
 ## Step 4 - Publish the recap
 
 Share approved photos in the group chat. Publish a short recap. Change the event page to the past tense and add the result, the photos and later the recordings. If the number of guests is an estimate, say so.
+
+For a partner, reconcile each promise with the [report](../templates/partner-report.md).
 
 ## Step 5 - Make introductions
 
@@ -58,11 +59,11 @@ Go through questions from the form, offers from partners and promises made durin
 
 ## Human approval - After the event
 
-The organizer approves each email with its audience, each public photo and recording, the recap and every introduction. Speakers approve quotes and recordings as agreed before the event.
+The organizer approves each email with its audience, each public photo and recording, the recap and every introduction. Speakers approve quotes and recordings as agreed before launch.
 
 ## Done when
 
-- Photos, names, the guest count and quotes are saved in the event folder.
+- Photos, names, any optional count and approved quotes are saved in the event folder.
 - Guests, speakers, teams, partners and the venue were thanked.
 - Photos are in the group chat and the recap is public.
 - The event page shows the result.

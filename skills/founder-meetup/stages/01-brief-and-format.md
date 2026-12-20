@@ -42,15 +42,15 @@ Say it in plain words: "two short talks, founder pitches and open conversation",
 
 If several formats fit, show the options and what changes with each: room, team, program, cost. Use [event-sizes.md](../references/event-sizes.md) for the size and [event-formats.md](../references/event-formats.md) for a conference, workshop, side event or market entry event.
 
-## Step 4 - Set the registration target
+## Step 4 - Set the seat target
 
 Registrations and people in the room are different numbers.
 
 - Guest target: how many people the organizer wants in the room.
-- Attendance rate: people who came ÷ people who registered, at a similar event.
-- Registration target: guest target ÷ attendance rate, rounded up.
+- Attendance rate: people who came ÷ people with confirmed seats, at a similar event.
+- Seats needed: guest target ÷ attendance rate, rounded up.
 
-Log counts in [registrations.csv](../templates/registrations.csv). Use the Registrations sheet or the registrations command. If there is no similar event, ask the organizer to choose an estimate and label it as an estimate. Calculate a lower and a higher version too.
+Check [capacity and forecasts](../templates/registration-calculator.md). Log counts in [registrations.csv](../templates/registrations.csv). Use the Registrations sheet or the registrations command. If there is no similar event, ask the organizer to choose an estimate and label it as an estimate. Calculate a lower and a higher version too.
 
 Do not offer a "standard" attendance rate. It depends on the city, the price, the format and the reminders.
 
@@ -73,7 +73,7 @@ The organizer decides the purpose, format, guest target, attendance estimate and
 - The original request is saved and the brief links to it.
 - Five lines are written, each with its source.
 - The format is named in plain words.
-- There is a guest target and a registration target, with the estimate labelled.
+- There is a guest target and a seat target, with the estimate labelled.
 - The host, the greeter and the record keeper are named.
 - The event plan has the city, language, time zone, format and group chat, if there is one.
 
@@ -84,6 +84,6 @@ Do not write to a venue, speaker or partner while the purpose, audience or forma
 ## Output
 
 - The five-line brief.
-- The registration target with its assumptions.
+- The seat target with its assumptions.
 - The event plan with roles and open questions.
 - The first three actions, each with an owner.

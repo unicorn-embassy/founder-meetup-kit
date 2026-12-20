@@ -4,7 +4,7 @@ Put a name next to each line before the event. The calendar for days 0-30 is in 
 
 ## The same night
 
-- [ ] The guest count and how it was counted are saved.
+- [ ] Optional: save the count and method if measured. Otherwise leave attendance unknown.
 - [ ] Photos, recordings and slides are in one folder, with a backup.
 - [ ] The list of speakers and teams that really took part is saved.
 - [ ] Quotes and promises are written down.

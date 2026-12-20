@@ -1,5 +1,15 @@
-# Estimate seats
+# Can we promise another seat?
 
-Use the Registrations tab or the local calculator. For each rate, divide the guest target by the rate and round up. Multiply current registrations by that rate for expected guests. Use separate [snapshots](registrations.csv) for each source and ticket type. A repeated snapshot replaces the previous total. Count unique guests only after checking for duplicates.
+Use the [snapshot log](registrations.csv). Replace earlier totals from the same source. Check for overlap across platforms, include companion seats and reconcile all active offers before opening another channel.
 
-Example: for 80 guests at 50%, plan for 160 registrations. At 110 registrations, that leaves 50. You might see 55 guests. If the room has 100 guest seats, check who actually has a seat before accepting more. Keep a waitlist separate. Never offer more seats than the room allows after crew and speakers.
+```sh
+meetup registrations --target 40 --capacity 40 --current 67 --confirmed 40 --rates 40,50,60
+```
+
+Practice: 67 active applications, 40 confirmed, 27 waiting. At 60% of confirmed guests, expect about 24. Reaching 40 at that rate would require 67 confirmed places. This room cannot offer them. A better turnout is possible, never guaranteed.
+
+- Capacity is guest seats after crew. Free to offer = capacity minus confirmations, unused reserves (--held) and unexpired offers (--offers). No double counting. One owner releases unused reserves across platforms.
+- Current includes confirmed, offered, pending and waiting. By default all remaining applications are waiting. Set --waitlisted if some are pending. Omit --confirmed for unknown. Zero means nobody can enter yet.
+- Use --replacements 3 to model three cancellations followed by three acceptances. Confirmations stay flat. Track offer expiry and stop at capacity.
+- Choose rates from comparable confirmed groups or label them assumptions. In Excel enter current capacity and confirmed places on Today. Registrations keeps separate historical snapshots.
+- Measuring turnout is optional. To calculate a rate, count arrivals from the confirmed group only and use the same cutoff. Keep walk-ins separate.

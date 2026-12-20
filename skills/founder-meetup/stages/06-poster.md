@@ -1,70 +1,23 @@
-# Stage 06 - Poster
+# Stage 06 - Check covers at the size guests see
 
-## Goal
+Use these as draft canvases. Check the actual upload and crop in each destination before export. They are starting sizes, not platform limits.
 
-Make one design that is easy to read at the size people really see it, in every format your channels need.
+| Use | Pixels | Check |
+|---|---|---|
+| Square card | 1080 x 1080 | Title and date survive a small chat tile |
+| Portrait feed | 1080 x 1350 | Central square keeps the main point |
+| Full screen | 1080 x 1920 | Top and bottom controls miss the time and link |
+| Link preview | 1200 x 630 | Test the wide crop and square thumbnail |
+| Room screen | 1920 x 1080 | Last row can read the question and scan the code |
 
-## When to use this stage
+Start with the guest decision as the title. Give format, local time and city a separate line. If logos force smaller type, move extras to the event page subject to the agreement. Separate host and sponsor labels. Check rights for every face, logo and font.
 
-Use it when the title is chosen. You can draft the design earlier, while the venue is open. Keep the venue marked as open in the draft.
+**Phone test (trial).** Shrink to 320 px across without zoom. A 54 px line on a 1080 px image becomes 16 px. For a 160 px tile it becomes 8 px. Drop detail before shrinking again. Aim for 4.5:1 contrast for normal text against the weakest background patch. Add a solid panel over busy photos.
 
-## Inputs
+Show a new reader the preview for five seconds. Ask what happens, where and when. Write down the first wrong answer and change one thing. Try the actual compressed preview on a phone. Scan the code from another phone and follow the final registration link. Repeat key details as selectable text with a direct link and alt text.
 
-- The fact sheet.
-- The chosen title and format line.
-- Approved speaker photos and partner logos.
-- The organizer's brand materials, if there are any.
-- The list of channels.
+| Channel | File and version | Visible crop | Phone result | Link destination | Rights and approval | Recheck after change |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
-## Step 1 - List the formats
-
-Decide where the poster will appear and check the current image sizes of each channel. Common shapes:
-
-- Square for the event page and chats.
-- Vertical 4:5 for an Instagram post.
-- Vertical 9:16 for stories.
-- Wide for event listings and link previews.
-
-## Step 2 - Choose the content
-
-Put on the poster only what a person needs to decide: title, format, date, time, place, speakers if they matter, and where to register. Everything else belongs on the event page.
-
-## Step 3 - Build and check
-
-Check every format:
-
-- Nothing is cut off or overlaps.
-- There is no small text that disappears on a phone.
-- The design is not full of large text either.
-- Names, date, time and place match the fact sheet.
-- Any code on the image opens the right page.
-
-## Step 4 - Look at it at real size
-
-Open the poster on a phone, on the draft event page and in a chat. A poster that looks good on a large screen can be impossible to read at the size of a small card.
-
-## Step 5 - Check what the layout says
-
-Ask someone what the poster tells them about who is organizing, who is speaking and who is a partner.
-
-## Human approval - Poster
-
-The organizer accepts the final version in every format. Speakers and partners approve the use of their photo, name and logo.
-
-## Done when
-
-- Every format you need is ready.
-- Nothing is cut off and all text is readable on a phone.
-- Someone has looked at it at real size on the event page and in a chat.
-- The facts match the fact sheet.
-- The organizer has accepted it.
-
-## Stop conditions
-
-Do not publish a poster with an unconfirmed venue, speaker or partner.
-
-## Output
-
-- Final files in every format, with clear file names.
-- The editable source file.
-- A list of facts shown on the poster, so it can be checked after a change.
+Keep the editable source. Register exports in materials. A changed title, time or venue means new crops, QR tests and a fresh preview, including cached link cards.

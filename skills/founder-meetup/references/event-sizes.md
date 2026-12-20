@@ -12,6 +12,6 @@ The same planning steps work at different sizes. What changes is how much you ca
 | Connections | Let everyone introduce themselves | Give people a topic or a reason to meet | Create clear meeting points or smaller groups around shared interests |
 | Follow-up | Write personal messages | Share a recap and make selected introductions | Prepare the recap, recordings, feedback and introductions before the event |
 
-Choose your team size, setup time and registration target based on your venue, audience and format. These examples are starting points, not rules.
+Choose your team size, setup time and seat target based on your venue, audience and format. These examples are starting points, not rules.
 
 Whatever the size, decide who is responsible for the room, who welcomes guests and who makes sure the follow-up happens.

@@ -3,7 +3,28 @@ import re
 from datetime import date
 from plan import pretty, title
 
-TEXT = {".txt", ".md", ".csv", ".html", ".htm", ".ics", ".tsv", ".eml"}
+TEXT = {".txt", ".md", ".csv", ".html", ".htm", ".tsv"}
+
+
+def content(path):
+    """Return readable text and whether the exact file needs manual review."""
+    suffix = path.suffix.lower()
+    if suffix not in TEXT | {".ics", ".eml"}:
+        return "", True
+    try:
+        body = path.read_text(encoding="utf-8-sig")
+    except UnicodeError:
+        return "", True
+    calendar = re.search(r"(?im)^\s*(?:BEGIN:(?:VCALENDAR|VEVENT)|(?:DTSTART|DTEND|RRULE|TZID)[;:])", body)
+    header = body.lstrip().split("\n\n", 1)[0]
+    mail = re.findall(r"(?im)^(from|to|subject|date|cc|reply-to|received|sender):", header.lower())
+    mime = re.search(r"(?im)^(?:mime-version|message-id|content-type|content-transfer-encoding):", header)
+    is_mail = suffix == ".eml" or mime or len(set(mail)) >= 2
+    if is_mail:
+        # Keep line numbers but do not treat the email's timestamp as the event date.
+        head, sep, rest = body.partition("\n\n")
+        body = re.sub(r"(?im)^date:.*$", "", head) + sep + rest
+    return body, suffix not in TEXT or bool(calendar or is_mail or "\x00" in body)
 
 
 def matches(line, old, facts):
@@ -21,7 +42,8 @@ def matches(line, old, facts):
         for part in current:
             rest = re.sub(r"(?<!\w)" + re.escape(part) + r"(?!\w)", " ", rest, flags=re.I)
         for part in candidates:
-            if re.search(r"(?<!\w)" + re.escape(part) + r"(?!\w)", rest, re.I):
+            end = r"(?=T\d{4}|\W|$)" if key == "date" else r"(?!\w)"
+            if re.search(r"(?<!\w)" + re.escape(part) + end, rest, re.I):
                 yield key, part
                 break
 
@@ -30,16 +52,18 @@ def scan(folder, old, facts):
     hits, skipped = [], []
     for path in sorted(folder.rglob("*")):
         relative = path.relative_to(folder)
-        if any(part.startswith(".") for part in relative.parts) or path.suffix.lower() not in TEXT:
+        if any(part.startswith(".") for part in relative.parts) or path.is_dir() or relative.as_posix() == "event.json":
             continue
         if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(folder.resolve()):
             skipped.append(str(relative))
             continue
         try:
-            with path.open(encoding="utf-8-sig") as stream:
-                for i, line in enumerate(stream, 1):
-                    for field, value in matches(line, old, facts):
-                        hits.append(dict(file=str(relative), line=i, field=field, value=value))
+            body, manual = content(path)
+            if manual:
+                skipped.append(str(relative))
+            for i, line in enumerate(body.splitlines(), 1):
+                for field, value in matches(line, old, facts):
+                    hits.append(dict(file=str(relative), line=i, field=field, value=value))
         except (OSError, UnicodeError):
             skipped.append(str(relative))
     return hits, skipped
@@ -52,7 +76,7 @@ def move_report(event, folder, changes):
     facts = event["facts"]
     hits, skipped = scan(folder, old, facts)
     changes.update(matches=hits, skipped=skipped)
-    move = any(old.get(k) for k in ("venue", "date", "map"))
+    move = any(old.get(k) for k in ("venue", "date", "map", "start", "end"))
     venue = "venue" in old and old["venue"]
     if venue:
         lines = ["The venue changed. Here is everything that still says the old one."]
@@ -72,7 +96,7 @@ def move_report(event, folder, changes):
             lines.append(f"! {path:<{width}}  {hit['field'].title()}: {hit['value']}")
         if not hits:
             lines.append("  No old details found in the text files checked.")
-        lines.extend(f"! Check {p} by hand. Could not read it as local text." for p in skipped)
+        lines.extend(f"! Check {p} by hand. Verify dates, time zone, location and any embedded files." for p in skipped)
     if changes["reopened"] or changes["materials"] or (event["show"] or {}).get("stale"):
         lines += ["", "Check again"]
         if changes["reopened"]:
@@ -92,6 +116,9 @@ def move_report(event, folder, changes):
                                    ("pitches","teams","teams and judges")):
             if module in event["modules"] or facts[field]:
                 people.append(who)
+        if event.get("route") in ("external","speaker"):
+            changes["notify"] = ["host"]
+            return lines + ["Confirm the slot with the host. The host owns guest notices."]
         changes["notify"] = people + ["guests", "people who shared the event"]
         checks = ["Check the map pin, entrance, seat limit and ticket deadline.",
                   "Open the confirmation email and calendar invite as a guest.",
@@ -107,7 +134,9 @@ def move_report(event, folder, changes):
                 draft.append(f"Please do not go to {old['venue']}.")
             draft.append("Look for an update at [place and time].")
         else:
-            time = " at " + event["show"]["start"] if event["show"] and not event["show"].get("stale") else ""
+            time = " at " + facts["start"] if facts.get("start") else ""
+            if facts.get("end"):
+                time += ", room closes " + facts["end"]
             draft = [f"Hi! Our meetup is now at {facts['venue']} on {pretty(facts['date'])}{time}.",
                      "Directions: " + (facts["map"] or "[add the new map and entrance]"),
                      "If you need help finding the entrance, reply to this message."]

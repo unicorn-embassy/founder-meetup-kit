@@ -17,7 +17,7 @@ at different times.
 |---|---|---|---|---|
 | Lead host | ____ | Meet speakers and guests. Prepare the first question | Lead the program, explain changes, stop on time | Stay with guests and make introductions |
 | Co-host | ____ | Check the room and welcome the first speakers | Bring the mic, find the next speaker, watch the room | Collect feedback and check the room with the venue |
-| Door and guest count | ____ | Prepare guest lists, signs and name tags | Count arrivals, help late guests find seats | Report the count and explain how it was taken |
+| Door | ____ | Prepare guest lists, signs and name tags | Control entry, help late guests find seats | Report access issues and any optional count |
 | Slides and sound | ____ | Test the main file, backup, microphones and recording | Follow the screen plan and solve technical problems | Save the final files and return equipment |
 | Timekeeper | ____ | Check the schedule and prepare time cards | Time talks, pitches and questions separately | Record actual start and end times |
 | Pitch coordinator | ____ | Check founders, order, decks and name pronunciation | Have the next team ready and collect judge sheets | Check every team's feedback is complete |
