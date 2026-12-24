@@ -153,7 +153,7 @@ def demo(test):
             "[ ] Ask the host and speakers to confirm. Check who got an alert.",
             "", "Draft for guests - nothing sent", *["  " + s for s in changes["draft"].splitlines()],
             "", "After the edits", "OK: Both local files now point to Loft. No old address or map left.",
-            "", "Start yours: replace demo with new ../night --city Oslo --tz Europe/Oslo"]
+            "", "Start yours: replace demo with new my-night --city Oslo --tz Europe/Oslo"]
 
 def save(path, event, raw):
     with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False) as f:
